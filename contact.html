@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Locations & Contact | Storefront Demo</title>
-  <meta name="description" content="An open source electronics storefront with fictional sample data.">
-  <meta name="keywords" content="open source, storefront demo, sample catalogue">
+  <title>Contact | Kato Store</title>
+  <meta name="description" content="Shop electronics and request a quote on WhatsApp.">
+  <meta name="keywords" content="electronics, laptops, phones, audio, catalogue">
   <link rel="stylesheet" href="styles.css">
   <style>
     .contact-grid {
@@ -106,7 +106,7 @@
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
           </svg>
         </div>
-        Storefront Demo<span>.</span>
+        Kato Store<span>.</span>
       </a>
 
       <nav class="nav-menu" id="nav-menu">
@@ -114,7 +114,7 @@
         <a href="shop.html" class="nav-link">Catalogue</a>
         <a href="custom-import.html" class="nav-link">Custom Import</a>
         <a href="about.html" class="nav-link">About Us</a>
-        <a href="contact.html" class="nav-link active">Locations &amp; Contact</a>
+        <a href="contact.html" class="nav-link active">Contact</a>
       </nav>
 
       <div class="nav-actions">
@@ -139,10 +139,7 @@
         </button>
       </div>
     </div>
-  </header><div class="demo-banner" role="note">Demo storefront · Products and prices are fictional · Requests stay in your browser</div>
-
-  <section class="page-header-section"><div class="container"><span class="badge badge-blue">Demo contact page</span><h1 class="page-header-title">Try the enquiry flow</h1><p class="section-subtitle">This is a demonstration. No message is sent to a business.</p></div></section>
-  <section class="section"><div class="container" style="max-width:720px"><div class="contact-card"><h2>Sample enquiry</h2><p>Enter sample details to see how a request can be prepared. The result is copied to your clipboard.</p><form id="contact-inquiry-form" onsubmit="handleInquirySubmit(event)"><div class="form-group"><label class="form-label" for="inquiry-name">Name</label><input class="form-input" id="inquiry-name" placeholder="Demo customer" required></div><div class="form-group"><label class="form-label" for="inquiry-message">Message</label><textarea class="form-textarea" id="inquiry-message" placeholder="I am interested in a sample product" required></textarea></div><button class="btn btn-primary" type="submit">Copy sample enquiry</button></form></div></div></section>
+  </header><section class="page-header-section"><div class="container"><span class="eyebrow">Get in touch</span><h1 class="page-header-title">Let's talk products.</h1><p class="section-subtitle">Ask about availability, pricing, or an item you have in mind.</p></div></section><section class="section"><div class="container contact-grid-new"><div class="contact-card"><h2>WhatsApp us</h2><p>For the quickest response, message us directly.</p><a class="btn btn-primary" href="https://wa.me/256705207718" target="_blank" rel="noopener noreferrer">Chat on WhatsApp: 0705 207 718 ↗</a></div><div class="contact-card"><h2>Prepare an enquiry</h2><p>Share a few details and WhatsApp will open with your message ready to send.</p><form id="contact-inquiry-form" onsubmit="handleInquirySubmit(event)"><div class="form-group"><label class="form-label" for="inquiry-name">Your name</label><input class="form-input" id="inquiry-name" required></div><div class="form-group"><label class="form-label" for="inquiry-message">What are you looking for?</label><textarea class="form-textarea" id="inquiry-message" required></textarea></div><button class="btn btn-primary" type="submit">Continue to WhatsApp ↗</button></form></div></div></section>
   <!-- Slide-Over Quote / Import Request Drawer -->
   <div class="cart-drawer-overlay" id="cart-drawer-overlay">
     <div class="cart-drawer">
@@ -159,7 +156,7 @@
           <span class="cart-total-price" id="cart-drawer-subtotal">UGX 0</span>
         </div>
         <button class="btn btn-whatsapp" style="width: 100%; margin-bottom: 0.5rem;" onclick="checkoutViaWhatsApp()">
-          Copy sample request 💬
+          Send request on WhatsApp 💬
         </button>
         <a href="cart.html" class="btn btn-secondary" style="width: 100%; font-size: 0.85rem;">
           View Full Request Summary
@@ -169,17 +166,9 @@
   </div>
 
   <!-- Footer -->
-  <footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><a href="index.html" class="brand-logo" style="color:#fff">Storefront Demo</a><p>An open source storefront with fictional products and prices.</p></div><div class="footer-col"><h5>Explore</h5><a href="shop.html">Catalogue</a><a href="about.html">About</a><a href="contact.html">Demo contact</a></div></div><div class="footer-bottom"><p>Storefront Demo · Sample data · <a href="https://github.com" target="_blank" rel="noopener">Open source</a></p></div></div></footer>
+  <footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><a href="index.html" class="brand-logo">Kato Store<span>.</span></a><p>Explore technology and ask for a quote when you find something you like.</p></div><div class="footer-col"><h5>Explore</h5><a href="shop.html">Catalogue</a><a href="about.html">About</a><a href="contact.html">Contact</a></div><div class="footer-col"><h5>Get in touch</h5><a href="https://wa.me/256705207718" target="_blank" rel="noopener noreferrer">WhatsApp: 0705 207 718</a><a href="custom-import.html">Request a product</a></div></div><div class="footer-bottom"><p>© 2026 Kato Store · Created by Kato Isa Omoding</p></div></div></footer>
 
   <script src="script.js"></script>
-  <script>
-    function handleInquirySubmit(event) {
-      event.preventDefault();
-      const name = document.getElementById('inquiry-name').value.trim();
-      const message = document.getElementById('inquiry-message').value.trim();
-      copyDemoRequest(`Sample enquiry from ${name}
-${message}`);
-    }
-  </script>
+  <script>function handleInquirySubmit(event) { event.preventDefault(); const name = document.getElementById('inquiry-name').value.trim(); const message = document.getElementById('inquiry-message').value.trim(); sendWhatsAppRequest(`Hello, my name is ${name}. ${message}`); }</script>
 </body>
 </html>

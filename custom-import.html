@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Request Custom Import & Sourcing | Storefront Demo</title>
-  <meta name="description" content="An open source electronics storefront with fictional sample data.">
-  <meta name="keywords" content="open source, storefront demo, sample catalogue">
+  <title>Request Custom Import & Sourcing | Kato Store</title>
+  <meta name="description" content="Shop electronics and request a quote on WhatsApp.">
+  <meta name="keywords" content="electronics, laptops, phones, audio, catalogue">
   <link rel="stylesheet" href="styles.css">
   <style>
     /* Local Scoped Responsive Styles */
@@ -228,7 +228,7 @@
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
           </svg>
         </div>
-        Storefront Demo<span>.</span>
+        Kato Store<span>.</span>
       </a>
 
       <nav class="nav-menu" id="nav-menu">
@@ -236,7 +236,7 @@
         <a href="shop.html" class="nav-link">Catalogue</a>
         <a href="custom-import.html" class="nav-link active">Custom Import</a>
         <a href="about.html" class="nav-link">About Us</a>
-        <a href="contact.html" class="nav-link">Locations &amp; Contact</a>
+        <a href="contact.html" class="nav-link">Contact</a>
       </nav>
 
       <div class="nav-actions">
@@ -254,7 +254,7 @@
         </button>
       </div>
     </div>
-  </header><div class="demo-banner" role="note">Demo storefront · Products and prices are fictional · Requests stay in your browser</div>
+  </header>
 
   <!-- Page Header -->
   <section class="page-header-section">
@@ -262,7 +262,7 @@
       <span class="badge badge-amber" style="margin-bottom: 0.75rem;">Can't Find It? We Can Source It</span>
       <h1 class="page-header-title">Request a Custom Import</h1>
       <p class="section-subtitle">
-        Tell us the exact gadget, electronic system, machine, or equipment you need. We will query our verified global suppliers supplier network and provide you with an itemized quote and import plan.
+        Tell us what you are looking for. Add a model, specifications, quantity, and budget to help us prepare a quote.
       </p>
     </div>
   </section>
@@ -287,7 +287,7 @@
               </div>
 
               <div class="form-group">
-                <label class="form-label" for="client-phone">Phone number (sample only) *</label>
+                <label class="form-label" for="client-phone">Phone number *</label>
                 <input type="tel" id="client-phone" class="form-input" placeholder="e.g. 0780000000" required>
               </div>
             </div>
@@ -347,7 +347,7 @@
 
             <div style="margin-top: 1.5rem;">
               <button type="submit" class="btn btn-primary rfq-submit-btn">
-                <span>Copy sample sourcing request</span>
+                <span>Continue to WhatsApp</span>
                 <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
                 </svg>
@@ -356,7 +356,7 @@
           </form>
         </div>
 
-        <div class="info-sidebar-card"><span class="badge badge-amber">Demo request flow</span><h3 class="info-sidebar-title">Prepare a sample request</h3><p>This form copies a sample sourcing request to your clipboard. It does not send the contents to a business or server.</p><p>Replace this page with your own enquiry process before using the storefront commercially.</p></div>
+        <div class="info-sidebar-card"><span class="badge badge-amber">Personal sourcing</span><h3 class="info-sidebar-title">Tell us what you need.</h3><p>Your details will be placed in a WhatsApp message so you can review and send it to us.</p><p>For a quick question, message <a href="https://wa.me/256705207718" target="_blank" rel="noopener noreferrer">0705 207 718 ↗</a>.</p></div>
 
       </div>
     </div>
@@ -378,14 +378,14 @@
           <span class="cart-total-price" id="cart-drawer-subtotal">UGX 0</span>
         </div>
         <button class="btn btn-whatsapp" style="width: 100%; margin-bottom: 0.5rem;" onclick="checkoutViaWhatsApp()">
-          Copy sample request 💬
+          Send request on WhatsApp 💬
         </button>
       </div>
     </div>
   </div>
 
   <!-- Footer -->
-  <footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><a href="index.html" class="brand-logo" style="color:#fff">Storefront Demo</a><p>An open source storefront with fictional products and prices.</p></div><div class="footer-col"><h5>Explore</h5><a href="shop.html">Catalogue</a><a href="about.html">About</a><a href="contact.html">Demo contact</a></div></div><div class="footer-bottom"><p>Storefront Demo · Sample data · <a href="https://github.com" target="_blank" rel="noopener">Open source</a></p></div></div></footer>
+  <footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><a href="index.html" class="brand-logo">Kato Store<span>.</span></a><p>Explore technology and ask for a quote when you find something you like.</p></div><div class="footer-col"><h5>Explore</h5><a href="shop.html">Catalogue</a><a href="about.html">About</a><a href="contact.html">Contact</a></div><div class="footer-col"><h5>Get in touch</h5><a href="https://wa.me/256705207718" target="_blank" rel="noopener noreferrer">WhatsApp: 0705 207 718</a><a href="custom-import.html">Request a product</a></div></div><div class="footer-bottom"><p>© 2026 Kato Store · Created by Kato Isa Omoding</p></div></div></footer>
 
   <script src="script.js"></script>
   <script>
@@ -406,7 +406,7 @@
         notes: document.getElementById('additional-notes').value.trim()
       };
 
-      showToast(`Thank you, ${formData.name}! Generating your global suppliers Sourcing RFQ...`);
+      showToast(`Opening WhatsApp for your enquiry, ${formData.name}...`);
       submitCustomImportRequest(formData);
       document.getElementById('custom-rfq-form').reset();
     }

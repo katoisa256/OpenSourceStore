@@ -134,7 +134,7 @@ function resetProductForm() {
   document.getElementById("product-reviews").value = "0";
   document.getElementById("product-badge-class").value = "badge-blue";
   document.getElementById("product-import-status").value = "Import on Order";
-  document.getElementById("product-origin").value = "Sample catalogue item";
+  document.getElementById("product-origin").value = "Sourced on request";
   document.getElementById("editor-title").textContent = "Add a product";
   formSubmitButton.textContent = "Save product";
   renderImagePreview();
@@ -158,7 +158,7 @@ function editProduct(product) {
   imageFilesInput.value = "";
   document.getElementById("product-description").value = product.description || "";
   document.getElementById("product-specs").value = (product.specs || []).join("\n");
-  document.getElementById("product-origin").value = product.origin || "Sample catalogue item";
+  document.getElementById("product-origin").value = product.origin || "Sourced on request";
   document.getElementById("editor-title").textContent = "Edit product";
   formSubmitButton.textContent = "Save changes";
   renderImagePreview();

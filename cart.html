@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Import Request List & RFQ Summary | Storefront Demo</title>
-  <meta name="description" content="An open source electronics storefront with fictional sample data.">
-  <meta name="keywords" content="open source, storefront demo, sample catalogue">
+  <title>Import Request List & RFQ Summary | Kato Store</title>
+  <meta name="description" content="Shop electronics and request a quote on WhatsApp.">
+  <meta name="keywords" content="electronics, laptops, phones, audio, catalogue">
   <link rel="stylesheet" href="styles.css">
   <style>
     .cart-page-grid {
@@ -118,7 +118,7 @@
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
           </svg>
         </div>
-        Storefront Demo<span>.</span>
+        Kato Store<span>.</span>
       </a>
 
       <nav class="nav-menu" id="nav-menu">
@@ -126,7 +126,7 @@
         <a href="shop.html" class="nav-link">Catalogue</a>
         <a href="custom-import.html" class="nav-link">Custom Import</a>
         <a href="about.html" class="nav-link">About Us</a>
-        <a href="contact.html" class="nav-link">Locations &amp; Contact</a>
+        <a href="contact.html" class="nav-link">Contact</a>
       </nav>
 
       <div class="nav-actions">
@@ -151,7 +151,7 @@
         </button>
       </div>
     </div>
-  </header><div class="demo-banner" role="note">Demo storefront · Products and prices are fictional · Requests stay in your browser</div>
+  </header>
 
   <!-- Page Header -->
   <section class="page-header-section">
@@ -159,7 +159,7 @@
       <span class="badge badge-amber" style="margin-bottom: 0.75rem;">Request for Quotation (RFQ)</span>
       <h1 class="page-header-title">Import Request List</h1>
       <p class="section-subtitle">
-        Review your selected products and quantities, verify specifications, and copy an itemized sample request.
+        Review your selected products and quantities, then send the list to us on WhatsApp for a current quote.
       </p>
     </div>
   </section>
@@ -181,7 +181,7 @@
           </div>
         </div>
 
-        <!-- Order Summary & sample request Sourcing Trigger -->
+        <!-- Order Summary -->
         <div class="summary-card">
           <h3 style="margin-bottom: 1.25rem;">RFQ Summary</h3>
 
@@ -190,35 +190,17 @@
             <span id="page-cart-subtotal" style="font-weight: 700;">UGX 0</span>
           </div>
 
-          <div class="summary-line">
-            <span>Sourcing Route</span>
-            <span style="color: var(--accent-emerald); font-weight: 700;">global suppliers &rarr; Example City</span>
-          </div>
-
-          <div class="summary-line">
-            <span>Pickup / Drop</span>
-            <span style="color: var(--text-main); font-weight: 600;">Not applicable (demo)</span>
-          </div>
-
-          <div class="form-group" style="margin: 1.25rem 0 0;">
-            <label class="form-label" style="font-size: 0.8rem;">Sourcing Promo Code</label>
-            <div style="display: flex; gap: 0.5rem;">
-              <input type="text" id="promo-code" class="form-input" placeholder="e.g. DEMO10" style="padding: 0.5rem 0.75rem;">
-              <button class="btn btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.85rem;" onclick="applyPromo()">Apply</button>
-            </div>
-          </div>
-
           <div class="summary-line total">
             <span>Estimated Total</span>
             <span id="page-cart-total" style="color: var(--primary-blue);">UGX 0</span>
           </div>
 
           <div style="margin-top: 1.25rem; font-size: 0.82rem; color: var(--text-secondary); line-height: 1.45; background: #eff6ff; padding: 0.85rem; border-radius: var(--radius-md); border: 1px solid #bfdbfe;">
-            <strong>Demo only:</strong> This copies an itemized sample request to your clipboard. No business receives it.
+            Listed prices are indicative. We will confirm availability and final pricing with you on WhatsApp.
           </div>
 
           <button class="btn btn-whatsapp" style="width: 100%; margin-top: 1.25rem; padding: 1rem 1.5rem;" onclick="triggerWhatsAppCheckout()">
-            Copy sample request 💬
+            Send request on WhatsApp 💬
           </button>
         </div>
 
@@ -242,19 +224,17 @@
           <span class="cart-total-price" id="cart-drawer-subtotal">UGX 0</span>
         </div>
         <button class="btn btn-whatsapp" style="width: 100%;" onclick="checkoutViaWhatsApp()">
-          Copy sample request 💬
+          Send request on WhatsApp 💬
         </button>
       </div>
     </div>
   </div>
 
   <!-- Footer -->
-  <footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><a href="index.html" class="brand-logo" style="color:#fff">Storefront Demo</a><p>An open source storefront with fictional products and prices.</p></div><div class="footer-col"><h5>Explore</h5><a href="shop.html">Catalogue</a><a href="about.html">About</a><a href="contact.html">Demo contact</a></div></div><div class="footer-bottom"><p>Storefront Demo · Sample data · <a href="https://github.com" target="_blank" rel="noopener">Open source</a></p></div></div></footer>
+  <footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><a href="index.html" class="brand-logo">Kato Store<span>.</span></a><p>Explore technology and ask for a quote when you find something you like.</p></div><div class="footer-col"><h5>Explore</h5><a href="shop.html">Catalogue</a><a href="about.html">About</a><a href="contact.html">Contact</a></div><div class="footer-col"><h5>Get in touch</h5><a href="https://wa.me/256705207718" target="_blank" rel="noopener noreferrer">WhatsApp: 0705 207 718</a><a href="custom-import.html">Request a product</a></div></div><div class="footer-bottom"><p>© 2026 Kato Store · Created by Kato Isa Omoding</p></div></div></footer>
 
   <script src="script.js"></script>
   <script>
-    let discount = 0;
-    let appliedCode = '';
 
     function renderFullCartPage() {
       const container = document.getElementById('full-cart-items');
@@ -286,7 +266,7 @@
           <div>
             <div style="font-size: 0.72rem; color: var(--primary-blue); font-weight: 800; text-transform: uppercase;">${escapeHTML(item.brand)} &bull; ${escapeHTML(item.importStatus)}</div>
             <strong style="font-size: 1.02rem; color: var(--text-main);">${escapeHTML(item.name)}</strong>
-            <p style="font-size: 0.8rem; color: var(--accent-emerald);">global suppliers Factory Verified Sourcing</p>
+            <p style="font-size: 0.8rem; color: var(--text-secondary);">Availability confirmed on request</p>
           </div>
           <div style="font-weight: 800; font-family: var(--font-sans); color: var(--primary-blue);">${item.price > 0 ? formatUGX(item.price) : 'Price on Request'}</div>
           <div class="cart-qty-controls">
@@ -299,7 +279,7 @@
       `).join('');
 
       const subtotal = cart.getSubtotal();
-      const total = Math.max(0, subtotal - discount);
+      const total = subtotal;
 
       subtotalEl.textContent = subtotal > 0 ? formatUGX(subtotal) : 'RFQ / Quote on Request';
       totalEl.textContent = total > 0 ? formatUGX(total) : 'RFQ / Quote on Request';
@@ -321,20 +301,8 @@
       renderFullCartPage();
     }
 
-    function applyPromo() {
-      const code = document.getElementById('promo-code').value.trim().toUpperCase();
-      if (code === 'DEMO10' || code === 'DEMO10') {
-        discount = 200000;
-        appliedCode = `${code} (UGX 200,000 Voucher)`;
-        showToast(`Promo voucher ${code} applied (UGX 200,000 OFF)`);
-        renderFullCartPage();
-      } else if (code.length > 0) {
-        showToast('Invalid voucher code. Try "DEMO10"');
-      }
-    }
-
     function triggerWhatsAppCheckout() {
-      checkoutViaWhatsApp(discount, appliedCode);
+      checkoutViaWhatsApp();
     }
 
     document.addEventListener('DOMContentLoaded', () => {

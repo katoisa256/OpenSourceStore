@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping improve Storefront Demo.
+Thanks for helping improve Kato Store.
 
 1. Open an issue to describe a bug or proposed change.
 2. Make a focused change and check that the server starts and the relevant pages work.

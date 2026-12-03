@@ -1,324 +1,338 @@
 [
   {
     "id": 101,
-    "name": "Arcade Laptop",
-    "brand": "Demo Goods",
+    "name": "Arc Laptop",
+    "brand": "Kato Select",
     "category": "gaming-laptops",
     "price": 3200000,
     "oldPrice": 0,
     "rating": 0,
     "reviews": 0,
-    "badge": "Sample",
+    "badge": "",
     "badgeClass": "badge-blue",
-    "importStatus": "Demo listing",
+    "importStatus": "Available on request",
     "specs": [
-      "Fictional product",
-      "For demonstration only"
+      "15-inch display",
+      "16 GB memory",
+      "512 GB storage"
     ],
-    "image": "/assets/images/laptop.svg",
-    "description": "Portable gaming computer. This is not an offer for sale.",
-    "origin": "Sample data",
+    "image": "/assets/images/generated/laptop.png",
+    "description": "A versatile laptop designed for play and everyday work.",
+    "origin": "Sourced on request",
     "images": [
-      "/assets/images/laptop.svg"
+      "/assets/images/generated/laptop.png"
     ]
   },
   {
     "id": 102,
-    "name": "Everyday Laptop",
-    "brand": "Demo Goods",
+    "name": "Everyday Notebook",
+    "brand": "Kato Select",
     "category": "normal-laptops",
     "price": 1800000,
     "oldPrice": 0,
     "rating": 0,
     "reviews": 0,
-    "badge": "Sample",
+    "badge": "",
     "badgeClass": "badge-blue",
-    "importStatus": "Demo listing",
+    "importStatus": "Available on request",
     "specs": [
-      "Fictional product",
-      "For demonstration only"
+      "14-inch display",
+      "8 GB memory",
+      "256 GB storage"
     ],
-    "image": "/assets/images/laptop.svg",
-    "description": "Lightweight work and study computer. This is not an offer for sale.",
-    "origin": "Sample data",
+    "image": "/assets/images/generated/laptop.png",
+    "description": "A lightweight notebook for work, study and travel.",
+    "origin": "Sourced on request",
     "images": [
-      "/assets/images/laptop.svg"
+      "/assets/images/generated/laptop.png"
     ]
   },
   {
     "id": 103,
-    "name": "Desk Station",
-    "brand": "Demo Goods",
+    "name": "Compact Workstation",
+    "brand": "Kato Select",
     "category": "desktops",
     "price": 2200000,
     "oldPrice": 0,
     "rating": 0,
     "reviews": 0,
-    "badge": "Sample",
+    "badge": "",
     "badgeClass": "badge-blue",
-    "importStatus": "Demo listing",
+    "importStatus": "Available on request",
     "specs": [
-      "Fictional product",
-      "For demonstration only"
+      "Compact design",
+      "16 GB memory",
+      "512 GB storage"
     ],
-    "image": "/assets/images/laptop.svg",
-    "description": "Compact desktop for a home office. This is not an offer for sale.",
-    "origin": "Sample data",
+    "image": "/assets/images/generated/desktop.png",
+    "description": "A compact workstation for a neat home office.",
+    "origin": "Sourced on request",
     "images": [
-      "/assets/images/laptop.svg"
+      "/assets/images/generated/desktop.png"
     ]
   },
   {
     "id": 104,
-    "name": "Sample Smartphone A",
-    "brand": "Demo Goods",
-    "category": "iphones",
+    "name": "Luma Phone",
+    "brand": "Kato Select",
+    "category": "smartphones",
     "price": 1200000,
     "oldPrice": 0,
     "rating": 0,
     "reviews": 0,
-    "badge": "Sample",
+    "badge": "",
     "badgeClass": "badge-blue",
-    "importStatus": "Demo listing",
+    "importStatus": "Available on request",
     "specs": [
-      "Fictional product",
-      "For demonstration only"
+      "6.1-inch display",
+      "128 GB storage",
+      "All-day battery"
     ],
-    "image": "/assets/images/phone.svg",
-    "description": "Fictional smartphone for catalogue demonstration. This is not an offer for sale.",
-    "origin": "Sample data",
+    "image": "/assets/images/generated/phone.png",
+    "description": "A modern phone with a bright display and streamlined design.",
+    "origin": "Sourced on request",
     "images": [
-      "/assets/images/phone.svg"
+      "/assets/images/generated/phone.png"
     ]
   },
   {
     "id": 105,
-    "name": "Sample Smartphone B",
-    "brand": "Demo Goods",
+    "name": "Orbit Phone",
+    "brand": "Kato Select",
     "category": "android-phones",
     "price": 950000,
     "oldPrice": 0,
     "rating": 0,
     "reviews": 0,
-    "badge": "Sample",
+    "badge": "",
     "badgeClass": "badge-blue",
-    "importStatus": "Demo listing",
+    "importStatus": "Available on request",
     "specs": [
-      "Fictional product",
-      "For demonstration only"
+      "6.5-inch display",
+      "128 GB storage",
+      "Fast charging"
     ],
-    "image": "/assets/images/phone.svg",
-    "description": "Fictional smartphone with a large display. This is not an offer for sale.",
-    "origin": "Sample data",
+    "image": "/assets/images/generated/phone.png",
+    "description": "A practical smartphone made for everyday use.",
+    "origin": "Sourced on request",
     "images": [
-      "/assets/images/phone.svg"
+      "/assets/images/generated/phone.png"
     ]
   },
   {
     "id": 106,
-    "name": "Sketch Tablet",
-    "brand": "Demo Goods",
-    "category": "ipads",
+    "name": "Canvas Tablet",
+    "brand": "Kato Select",
+    "category": "creative-tablets",
     "price": 1350000,
     "oldPrice": 0,
     "rating": 0,
     "reviews": 0,
-    "badge": "Sample",
+    "badge": "",
     "badgeClass": "badge-blue",
-    "importStatus": "Demo listing",
+    "importStatus": "Available on request",
     "specs": [
-      "Fictional product",
-      "For demonstration only"
+      "11-inch display",
+      "128 GB storage",
+      "Pen compatible"
     ],
-    "image": "/assets/images/phone.svg",
-    "description": "Tablet for reading and drawing. This is not an offer for sale.",
-    "origin": "Sample data",
+    "image": "/assets/images/generated/tablet.png",
+    "description": "A slim tablet for sketching, reading and media.",
+    "origin": "Sourced on request",
     "images": [
-      "/assets/images/phone.svg"
+      "/assets/images/generated/tablet.png"
     ]
   },
   {
     "id": 107,
-    "name": "Everyday Tablet",
-    "brand": "Demo Goods",
+    "name": "Pocket Tablet",
+    "brand": "Kato Select",
     "category": "tablets",
     "price": 750000,
     "oldPrice": 0,
     "rating": 0,
     "reviews": 0,
-    "badge": "Sample",
+    "badge": "",
     "badgeClass": "badge-blue",
-    "importStatus": "Demo listing",
+    "importStatus": "Available on request",
     "specs": [
-      "Fictional product",
-      "For demonstration only"
+      "10-inch display",
+      "64 GB storage",
+      "Wi-Fi"
     ],
-    "image": "/assets/images/phone.svg",
-    "description": "Portable tablet for everyday tasks. This is not an offer for sale.",
-    "origin": "Sample data",
+    "image": "/assets/images/generated/tablet.png",
+    "description": "A portable tablet for browsing and entertainment.",
+    "origin": "Sourced on request",
     "images": [
-      "/assets/images/phone.svg"
+      "/assets/images/generated/tablet.png"
     ]
   },
   {
     "id": 108,
-    "name": "Living Room Console",
-    "brand": "Demo Goods",
-    "category": "playstations",
+    "name": "Play Console",
+    "brand": "Kato Select",
+    "category": "game-consoles",
     "price": 1600000,
     "oldPrice": 0,
     "rating": 0,
     "reviews": 0,
-    "badge": "Sample",
+    "badge": "",
     "badgeClass": "badge-blue",
-    "importStatus": "Demo listing",
+    "importStatus": "Available on request",
     "specs": [
-      "Fictional product",
-      "For demonstration only"
+      "Home gaming",
+      "Wireless controller",
+      "Digital library"
     ],
-    "image": "/assets/images/console.svg",
-    "description": "Fictional home gaming console. This is not an offer for sale.",
-    "origin": "Sample data",
+    "image": "/assets/images/generated/console.png",
+    "description": "A compact console for the living room.",
+    "origin": "Sourced on request",
     "images": [
-      "/assets/images/console.svg"
+      "/assets/images/generated/console.png"
     ]
   },
   {
     "id": 109,
-    "name": "Studio Speaker",
-    "brand": "Demo Goods",
+    "name": "Room Speaker",
+    "brand": "Kato Select",
     "category": "sound-systems",
     "price": 420000,
     "oldPrice": 0,
     "rating": 0,
     "reviews": 0,
-    "badge": "Sample",
+    "badge": "",
     "badgeClass": "badge-blue",
-    "importStatus": "Demo listing",
+    "importStatus": "Available on request",
     "specs": [
-      "Fictional product",
-      "For demonstration only"
+      "Wireless audio",
+      "Compact footprint",
+      "USB-C power"
     ],
-    "image": "/assets/images/speaker.svg",
-    "description": "Compact speaker for a desk. This is not an offer for sale.",
-    "origin": "Sample data",
+    "image": "/assets/images/generated/speaker.png",
+    "description": "A wireless speaker with a small footprint and clear sound.",
+    "origin": "Sourced on request",
     "images": [
-      "/assets/images/speaker.svg"
+      "/assets/images/generated/speaker.png"
     ]
   },
   {
     "id": 110,
-    "name": "Smart Desk Lamp",
-    "brand": "Demo Goods",
+    "name": "Task Lamp",
+    "brand": "Kato Select",
     "category": "appliances",
     "price": 180000,
     "oldPrice": 0,
     "rating": 0,
     "reviews": 0,
-    "badge": "Sample",
+    "badge": "",
     "badgeClass": "badge-blue",
-    "importStatus": "Demo listing",
+    "importStatus": "Available on request",
     "specs": [
-      "Fictional product",
-      "For demonstration only"
+      "Adjustable settings",
+      "Low energy use",
+      "Desk friendly"
     ],
-    "image": "/assets/images/lamp.svg",
-    "description": "Adjustable lamp with warm light. This is not an offer for sale.",
-    "origin": "Sample data",
+    "image": "/assets/images/generated/lamp.png",
+    "description": "An adjustable desk lamp for focused work.",
+    "origin": "Sourced on request",
     "images": [
-      "/assets/images/lamp.svg"
+      "/assets/images/generated/lamp.png"
     ]
   },
   {
     "id": 111,
     "name": "Pocket Camera",
-    "brand": "Demo Goods",
+    "brand": "Kato Select",
     "category": "photography",
     "price": 890000,
     "oldPrice": 0,
     "rating": 0,
     "reviews": 0,
-    "badge": "Sample",
+    "badge": "",
     "badgeClass": "badge-blue",
-    "importStatus": "Demo listing",
+    "importStatus": "Available on request",
     "specs": [
-      "Fictional product",
-      "For demonstration only"
+      "24 MP sensor",
+      "Compact body",
+      "USB-C charging"
     ],
-    "image": "/assets/images/camera.svg",
-    "description": "Compact camera for sample listings. This is not an offer for sale.",
-    "origin": "Sample data",
+    "image": "/assets/images/generated/camera.png",
+    "description": "A compact camera for travel and everyday creativity.",
+    "origin": "Sourced on request",
     "images": [
-      "/assets/images/camera.svg"
+      "/assets/images/generated/camera.png"
     ]
   },
   {
     "id": 112,
-    "name": "Travel Headphones",
-    "brand": "Demo Goods",
+    "name": "Cloud Headphones",
+    "brand": "Kato Select",
     "category": "accessories",
     "price": 240000,
     "oldPrice": 0,
     "rating": 0,
     "reviews": 0,
-    "badge": "Sample",
+    "badge": "",
     "badgeClass": "badge-blue",
-    "importStatus": "Demo listing",
+    "importStatus": "Available on request",
     "specs": [
-      "Fictional product",
-      "For demonstration only"
+      "Over-ear fit",
+      "Wireless listening",
+      "Foldable design"
     ],
-    "image": "/assets/images/headphones.svg",
-    "description": "Over-ear headphones for daily use. This is not an offer for sale.",
-    "origin": "Sample data",
+    "image": "/assets/images/generated/headphones.png",
+    "description": "Comfortable over-ear headphones for listening on the move.",
+    "origin": "Sourced on request",
     "images": [
-      "/assets/images/headphones.svg"
+      "/assets/images/generated/headphones.png"
     ]
   },
   {
     "id": 113,
     "name": "Workshop Cutter",
-    "brand": "Demo Goods",
+    "brand": "Kato Select",
     "category": "heavy-machinery",
-    "price": 5200000,
+    "price": 0,
     "oldPrice": 0,
     "rating": 0,
     "reviews": 0,
-    "badge": "Sample",
+    "badge": "",
     "badgeClass": "badge-blue",
-    "importStatus": "Demo listing",
+    "importStatus": "Available on request",
     "specs": [
-      "Fictional product",
-      "For demonstration only"
+      "Workshop equipment",
+      "Custom specifications",
+      "Quote on request"
     ],
-    "image": "/assets/images/console.svg",
-    "description": "Fictional workshop equipment listing. This is not an offer for sale.",
-    "origin": "Sample data",
+    "image": "/assets/images/generated/workshop.png",
+    "description": "Workshop equipment available to source by specification.",
+    "origin": "Sourced on request",
     "images": [
-      "/assets/images/console.svg"
+      "/assets/images/generated/workshop.png"
     ]
   },
   {
     "id": 114,
-    "name": "Custom Product Request",
-    "brand": "Demo Goods",
+    "name": "Custom Item Request",
+    "brand": "Kato Select",
     "category": "custom-imports",
     "price": 0,
     "oldPrice": 0,
     "rating": 0,
     "reviews": 0,
-    "badge": "Sample",
+    "badge": "",
     "badgeClass": "badge-blue",
-    "importStatus": "Demo listing",
+    "importStatus": "Available on request",
     "specs": [
-      "Fictional product",
-      "For demonstration only"
+      "Tell us what you need",
+      "Share specifications",
+      "Request a quote"
     ],
-    "image": "/assets/images/box.svg",
-    "description": "Example of a made-to-order product request. This is not an offer for sale.",
-    "origin": "Sample data",
+    "image": "/assets/images/generated/hero-electronics.png",
+    "description": "Tell us the item and specifications you are looking for.",
+    "origin": "Sourced on request",
     "images": [
-      "/assets/images/box.svg"
+      "/assets/images/generated/hero-electronics.png"
     ]
   }
 ]

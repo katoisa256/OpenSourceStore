@@ -13,7 +13,7 @@ const HOST = process.env.HOST || (process.env.NODE_ENV === "production" ? "0.0.0
 const ADMIN_USERNAME = (process.env.ADMIN_USERNAME || "").trim();
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "";
 const SESSION_SECRET = process.env.SESSION_SECRET || "";
-const SESSION_COOKIE = "storefront_demo_session";
+const SESSION_COOKIE = "kato_store_session";
 const SESSION_DURATION_MS = 8 * 60 * 60 * 1000;
 const LOGIN_WINDOW_MS = 15 * 60 * 1000;
 const LOGIN_ATTEMPT_LIMIT = 5;
@@ -324,7 +324,7 @@ function validateProduct(input, uploadedImageCount = 0) {
     specs,
     imageUrls,
     description: requireText(input.description, "Description", 2400),
-    origin: requireText(input.origin, "Origin", 160) || "Sample catalogue item",
+    origin: requireText(input.origin, "Origin", 160) || "Sourced on request",
   };
 }
 
@@ -541,12 +541,12 @@ async function startServer() {
   }
 
   app.listen(PORT, HOST, () => {
-    console.log(`Storefront Demo server listening on http://localhost:${PORT}`);
+    console.log(`Kato Store server listening on http://localhost:${PORT}`);
     console.log(`Product dashboard: http://localhost:${PORT}/admin.html`);
   });
 }
 
 startServer().catch((error) => {
-  console.error("Could not start the Storefront Demo server:", error);
+  console.error("Could not start the Kato Store server:", error);
   process.exitCode = 1;
 });

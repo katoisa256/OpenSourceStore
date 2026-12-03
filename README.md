@@ -1,49 +1,92 @@
-# Storefront Demo
+# Kato Store
 
-An open source electronics storefront built with plain HTML, CSS, JavaScript, and a small Express server. It includes a public catalogue, product pages, a browser based request list, and a password protected catalogue dashboard.
+An open source electronics catalogue and product sourcing website created by **Kato Isa Omoding**. Visitors can browse products, search and filter the catalogue, collect items in a request list, and ask for a quote through WhatsApp. A password protected dashboard lets an administrator maintain the catalogue.
 
-**All products, prices, business names, locations, and request flows in this repository are examples.** The demo does not send enquiries or orders to a real business. Request actions copy sample text to the visitor's clipboard.
+The included listings and prices are illustrative. Confirm availability, specifications, and final pricing before any order. The generated product images are original placeholder artwork and do not depict specific commercial models.
 
-## Requirements
+![Kato Store home hero](assets/images/generated/hero-electronics.png)
 
-- Node.js 20.6 or newer
-- npm
+## Features
+
+- Responsive home page and catalogue with category navigation, search, price filters, and sorting
+- Product detail pages with image galleries, specifications, and related products
+- Request list saved in each visitor's browser
+- WhatsApp enquiries for a product, a request list, or a custom sourcing form
+- Password protected dashboard to create, edit, and remove products
+- Product images from URLs or uploaded JPEG, PNG, and WebP files
+- JSON catalogue storage with a local backup before changes
+
+## Stack and structure
+
+The public interface uses HTML, CSS, and vanilla JavaScript. Node.js and Express serve the pages and JSON API; Multer handles image uploads.
+
+| Path | Purpose |
+| --- | --- |
+| `index.html`, `shop.html`, `product-detail.html` | Home, catalogue, and product pages |
+| `cart.html`, `custom-import.html`, `contact.html`, `about.html` | Request and information pages |
+| `script.js`, `styles.css` | Shared interface and styling |
+| `admin.html`, `admin.js`, `admin.css` | Catalogue dashboard |
+| `server.js` | Server, API, authentication, and uploads |
+| `server-data/products.json` | Starter catalogue |
+| `assets/images/generated/` | Generated product and hero images |
 
 ## Run locally
+
+Requires **Node.js 20.6+** and npm.
 
 ```sh
 npm ci
 cp .env.example .env
 ```
 
-Edit `.env` and set `ADMIN_USERNAME`, an `ADMIN_PASSWORD` of at least 12 characters, and a random `SESSION_SECRET` of at least 32 characters. On Windows PowerShell, use `Copy-Item .env.example .env` in place of `cp`.
+On PowerShell, use `Copy-Item .env.example .env`. Edit `.env` and set:
+
+- `ADMIN_USERNAME`: private dashboard username
+- `ADMIN_PASSWORD`: unique password of at least 12 characters
+- `SESSION_SECRET`: random secret of at least 32 characters
+- `PORT`: optional, defaults to `3000`
+- `HOST`: optional; development defaults to localhost
+- `TRUST_PROXY`: set to `true` only behind a trusted HTTPS reverse proxy
+
+Then run:
 
 ```sh
 npm start
 ```
 
-Open `http://localhost:3000` for the storefront and `http://localhost:3000/admin.html` for the dashboard. Use `npm run start:dev` while developing.
+Open `http://localhost:3000` and visit `http://localhost:3000/admin.html` for the dashboard. `npm run start:dev` restarts the server when files change.
 
-## What is included
+## Catalogue and API
 
-- 14 fictional products in `server-data/products.json`
-- Locally generated SVG product illustrations in `assets/images/`
-- Search, categories, product details, and a request list stored in the browser
-- Single administrator login and product editing with image uploads
-- JSON catalogue storage, with a local backup before changes
+The starter catalogue has 14 generic product entries in `server-data/products.json`. Product objects include a name, brand, category slug, price in UGX, description, specifications, status, origin, and one or more image paths. Edit products in the dashboard after signing in; the server writes the JSON file and keeps the previous version in `server-data/products.json.bak`.
 
-The storefront reads products from `GET /api/products`. Dashboard changes use authenticated `/api/admin/products` endpoints. The server creates `server-data/uploads/` if needed. That directory, the local `.env`, and catalogue backups are excluded from Git.
+- `GET /api/products`: public product list
+- `GET /api/auth/session`: current dashboard session
+- `POST /api/auth/login` and `POST /api/auth/logout`: dashboard authentication
+- `POST /api/admin/products`: create a product
+- `PUT /api/admin/products/:id`: update a product
+- `DELETE /api/admin/products/:id`: delete a product
 
-## Adapting the demo
+The dashboard is intended for one trusted administrator. Sessions use an HTTP-only signed cookie that expires after eight hours. The file based catalogue is intended for a single server instance.
 
-Replace the fictional catalogue and page copy with your own content. The request buttons are local demo interactions; connect a contact or checkout service before using this for a real business. Review currency labels and shipping language for your own market.
+## WhatsApp enquiries
 
-For deployment, use HTTPS, set private administrator credentials and `SESSION_SECRET` through your host's environment settings, and keep `server-data/products.json` plus `server-data/uploads/` on persistent storage. Set `TRUST_PROXY=true` only behind a trusted HTTPS reverse proxy. The file based catalogue is designed for one server instance.
+The site opens WhatsApp at **[0705 207 718](https://wa.me/256705207718)**, stored as `256705207718` in `script.js`. A visitor reviews and sends the message in WhatsApp; the website itself does not place an order or charge a payment. Change the number in `script.js` and the page links if you reuse the project.
+
+## Deployment and privacy
+
+Use HTTPS in production. Set credentials and the session secret through your host's environment settings, not in Git. Keep `server-data/products.json` and `server-data/uploads/` on persistent storage. Uploaded files, local `.env`, backups, the earlier client brief, and the original private photos are excluded from this repository by `.gitignore`.
+
+The initial catalogue is generic starter content. Replace prices and product details with verified information before operating a real shop. Image generation was performed with the built-in ImageGen tool; the two user supplied screenshots were used as layout references, not copied into the site.
+
+## Image direction
+
+The hero prompt asked for an unbranded laptop, phone, headphones, camera, and speaker on a warm off-white surface with quiet space for the headline. Product image prompts used the same studio lighting and background for individual laptops, phones, headphones, speakers, cameras, consoles, tablets, a lamp, a desktop, and workshop equipment. The layout borrows the first reference's clean editorial presentation and the second reference's category rail and restrained pastel accent.
 
 ## Contributing
 
-Issues and pull requests are welcome. Please avoid committing credentials, personal details, customer data, or real business listings. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md). Do not commit secrets, personal customer details, or private product lists.
 
-## License
+## Author and license
 
-MIT. See [LICENSE](LICENSE).
+Created by **Kato Isa Omoding**. Licensed under the [MIT License](LICENSE).
