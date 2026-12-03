@@ -1,0 +1,324 @@
+[
+  {
+    "id": 101,
+    "name": "Arcade Laptop",
+    "brand": "Demo Goods",
+    "category": "gaming-laptops",
+    "price": 3200000,
+    "oldPrice": 0,
+    "rating": 0,
+    "reviews": 0,
+    "badge": "Sample",
+    "badgeClass": "badge-blue",
+    "importStatus": "Demo listing",
+    "specs": [
+      "Fictional product",
+      "For demonstration only"
+    ],
+    "image": "/assets/images/laptop.svg",
+    "description": "Portable gaming computer. This is not an offer for sale.",
+    "origin": "Sample data",
+    "images": [
+      "/assets/images/laptop.svg"
+    ]
+  },
+  {
+    "id": 102,
+    "name": "Everyday Laptop",
+    "brand": "Demo Goods",
+    "category": "normal-laptops",
+    "price": 1800000,
+    "oldPrice": 0,
+    "rating": 0,
+    "reviews": 0,
+    "badge": "Sample",
+    "badgeClass": "badge-blue",
+    "importStatus": "Demo listing",
+    "specs": [
+      "Fictional product",
+      "For demonstration only"
+    ],
+    "image": "/assets/images/laptop.svg",
+    "description": "Lightweight work and study computer. This is not an offer for sale.",
+    "origin": "Sample data",
+    "images": [
+      "/assets/images/laptop.svg"
+    ]
+  },
+  {
+    "id": 103,
+    "name": "Desk Station",
+    "brand": "Demo Goods",
+    "category": "desktops",
+    "price": 2200000,
+    "oldPrice": 0,
+    "rating": 0,
+    "reviews": 0,
+    "badge": "Sample",
+    "badgeClass": "badge-blue",
+    "importStatus": "Demo listing",
+    "specs": [
+      "Fictional product",
+      "For demonstration only"
+    ],
+    "image": "/assets/images/laptop.svg",
+    "description": "Compact desktop for a home office. This is not an offer for sale.",
+    "origin": "Sample data",
+    "images": [
+      "/assets/images/laptop.svg"
+    ]
+  },
+  {
+    "id": 104,
+    "name": "Sample Smartphone A",
+    "brand": "Demo Goods",
+    "category": "iphones",
+    "price": 1200000,
+    "oldPrice": 0,
+    "rating": 0,
+    "reviews": 0,
+    "badge": "Sample",
+    "badgeClass": "badge-blue",
+    "importStatus": "Demo listing",
+    "specs": [
+      "Fictional product",
+      "For demonstration only"
+    ],
+    "image": "/assets/images/phone.svg",
+    "description": "Fictional smartphone for catalogue demonstration. This is not an offer for sale.",
+    "origin": "Sample data",
+    "images": [
+      "/assets/images/phone.svg"
+    ]
+  },
+  {
+    "id": 105,
+    "name": "Sample Smartphone B",
+    "brand": "Demo Goods",
+    "category": "android-phones",
+    "price": 950000,
+    "oldPrice": 0,
+    "rating": 0,
+    "reviews": 0,
+    "badge": "Sample",
+    "badgeClass": "badge-blue",
+    "importStatus": "Demo listing",
+    "specs": [
+      "Fictional product",
+      "For demonstration only"
+    ],
+    "image": "/assets/images/phone.svg",
+    "description": "Fictional smartphone with a large display. This is not an offer for sale.",
+    "origin": "Sample data",
+    "images": [
+      "/assets/images/phone.svg"
+    ]
+  },
+  {
+    "id": 106,
+    "name": "Sketch Tablet",
+    "brand": "Demo Goods",
+    "category": "ipads",
+    "price": 1350000,
+    "oldPrice": 0,
+    "rating": 0,
+    "reviews": 0,
+    "badge": "Sample",
+    "badgeClass": "badge-blue",
+    "importStatus": "Demo listing",
+    "specs": [
+      "Fictional product",
+      "For demonstration only"
+    ],
+    "image": "/assets/images/phone.svg",
+    "description": "Tablet for reading and drawing. This is not an offer for sale.",
+    "origin": "Sample data",
+    "images": [
+      "/assets/images/phone.svg"
+    ]
+  },
+  {
+    "id": 107,
+    "name": "Everyday Tablet",
+    "brand": "Demo Goods",
+    "category": "tablets",
+    "price": 750000,
+    "oldPrice": 0,
+    "rating": 0,
+    "reviews": 0,
+    "badge": "Sample",
+    "badgeClass": "badge-blue",
+    "importStatus": "Demo listing",
+    "specs": [
+      "Fictional product",
+      "For demonstration only"
+    ],
+    "image": "/assets/images/phone.svg",
+    "description": "Portable tablet for everyday tasks. This is not an offer for sale.",
+    "origin": "Sample data",
+    "images": [
+      "/assets/images/phone.svg"
+    ]
+  },
+  {
+    "id": 108,
+    "name": "Living Room Console",
+    "brand": "Demo Goods",
+    "category": "playstations",
+    "price": 1600000,
+    "oldPrice": 0,
+    "rating": 0,
+    "reviews": 0,
+    "badge": "Sample",
+    "badgeClass": "badge-blue",
+    "importStatus": "Demo listing",
+    "specs": [
+      "Fictional product",
+      "For demonstration only"
+    ],
+    "image": "/assets/images/console.svg",
+    "description": "Fictional home gaming console. This is not an offer for sale.",
+    "origin": "Sample data",
+    "images": [
+      "/assets/images/console.svg"
+    ]
+  },
+  {
+    "id": 109,
+    "name": "Studio Speaker",
+    "brand": "Demo Goods",
+    "category": "sound-systems",
+    "price": 420000,
+    "oldPrice": 0,
+    "rating": 0,
+    "reviews": 0,
+    "badge": "Sample",
+    "badgeClass": "badge-blue",
+    "importStatus": "Demo listing",
+    "specs": [
+      "Fictional product",
+      "For demonstration only"
+    ],
+    "image": "/assets/images/speaker.svg",
+    "description": "Compact speaker for a desk. This is not an offer for sale.",
+    "origin": "Sample data",
+    "images": [
+      "/assets/images/speaker.svg"
+    ]
+  },
+  {
+    "id": 110,
+    "name": "Smart Desk Lamp",
+    "brand": "Demo Goods",
+    "category": "appliances",
+    "price": 180000,
+    "oldPrice": 0,
+    "rating": 0,
+    "reviews": 0,
+    "badge": "Sample",
+    "badgeClass": "badge-blue",
+    "importStatus": "Demo listing",
+    "specs": [
+      "Fictional product",
+      "For demonstration only"
+    ],
+    "image": "/assets/images/lamp.svg",
+    "description": "Adjustable lamp with warm light. This is not an offer for sale.",
+    "origin": "Sample data",
+    "images": [
+      "/assets/images/lamp.svg"
+    ]
+  },
+  {
+    "id": 111,
+    "name": "Pocket Camera",
+    "brand": "Demo Goods",
+    "category": "photography",
+    "price": 890000,
+    "oldPrice": 0,
+    "rating": 0,
+    "reviews": 0,
+    "badge": "Sample",
+    "badgeClass": "badge-blue",
+    "importStatus": "Demo listing",
+    "specs": [
+      "Fictional product",
+      "For demonstration only"
+    ],
+    "image": "/assets/images/camera.svg",
+    "description": "Compact camera for sample listings. This is not an offer for sale.",
+    "origin": "Sample data",
+    "images": [
+      "/assets/images/camera.svg"
+    ]
+  },
+  {
+    "id": 112,
+    "name": "Travel Headphones",
+    "brand": "Demo Goods",
+    "category": "accessories",
+    "price": 240000,
+    "oldPrice": 0,
+    "rating": 0,
+    "reviews": 0,
+    "badge": "Sample",
+    "badgeClass": "badge-blue",
+    "importStatus": "Demo listing",
+    "specs": [
+      "Fictional product",
+      "For demonstration only"
+    ],
+    "image": "/assets/images/headphones.svg",
+    "description": "Over-ear headphones for daily use. This is not an offer for sale.",
+    "origin": "Sample data",
+    "images": [
+      "/assets/images/headphones.svg"
+    ]
+  },
+  {
+    "id": 113,
+    "name": "Workshop Cutter",
+    "brand": "Demo Goods",
+    "category": "heavy-machinery",
+    "price": 5200000,
+    "oldPrice": 0,
+    "rating": 0,
+    "reviews": 0,
+    "badge": "Sample",
+    "badgeClass": "badge-blue",
+    "importStatus": "Demo listing",
+    "specs": [
+      "Fictional product",
+      "For demonstration only"
+    ],
+    "image": "/assets/images/console.svg",
+    "description": "Fictional workshop equipment listing. This is not an offer for sale.",
+    "origin": "Sample data",
+    "images": [
+      "/assets/images/console.svg"
+    ]
+  },
+  {
+    "id": 114,
+    "name": "Custom Product Request",
+    "brand": "Demo Goods",
+    "category": "custom-imports",
+    "price": 0,
+    "oldPrice": 0,
+    "rating": 0,
+    "reviews": 0,
+    "badge": "Sample",
+    "badgeClass": "badge-blue",
+    "importStatus": "Demo listing",
+    "specs": [
+      "Fictional product",
+      "For demonstration only"
+    ],
+    "image": "/assets/images/box.svg",
+    "description": "Example of a made-to-order product request. This is not an offer for sale.",
+    "origin": "Sample data",
+    "images": [
+      "/assets/images/box.svg"
+    ]
+  }
+]

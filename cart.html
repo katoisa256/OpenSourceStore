@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Import Request List & RFQ Summary | Storefront Demo</title>
+  <meta name="description" content="An open source electronics storefront with fictional sample data.">
+  <meta name="keywords" content="open source, storefront demo, sample catalogue">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .cart-page-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+    .cart-table-card {
+      background-color: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      padding: 2.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .cart-row {
+      display: grid;
+      grid-template-columns: 90px 2fr 1.2fr 1fr 40px;
+      gap: 1.25rem;
+      align-items: center;
+      padding: 1.25rem 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .summary-card {
+      background-color: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      padding: 2.25rem;
+      position: sticky;
+      top: 100px;
+      box-shadow: var(--shadow-md);
+    }
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.65rem 0;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+    .summary-line.total {
+      border-top: 1px solid var(--border-color);
+      margin-top: 1rem;
+      padding-top: 1rem;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+    @media (max-width: 868px) {
+      .cart-page-grid {
+        grid-template-columns: 1fr;
+        gap: 1.75rem;
+      }
+      .summary-card {
+        position: static;
+      }
+    }
+    @media (max-width: 640px) {
+      .cart-page-grid {
+        gap: 1rem;
+      }
+      .cart-table-card,
+      .summary-card {
+        padding: 1.15rem;
+        border-radius: var(--radius-lg);
+      }
+      .cart-row {
+        grid-template-areas:
+          "image info info"
+          "image price remove"
+          "controls controls remove";
+        grid-template-columns: 58px minmax(0, 1fr) auto;
+        gap: 0.65rem;
+        padding: 1rem 0;
+      }
+      .cart-row > img {
+        grid-area: image;
+        width: 58px !important;
+        height: 58px !important;
+      }
+      .cart-row > div:nth-child(2) {
+        grid-area: info;
+        min-width: 0;
+      }
+      .cart-row > div:nth-child(3) {
+        grid-area: price;
+        font-size: 0.85rem !important;
+        overflow-wrap: anywhere;
+        text-align: left;
+        white-space: normal;
+      }
+      .cart-row > .cart-qty-controls {
+        grid-area: controls;
+      }
+      .cart-row > .close-btn {
+        align-self: center;
+        grid-area: remove;
+        justify-self: end;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header / Navigation -->
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand-logo">
+        <div class="logo-icon-box">
+          <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+          </svg>
+        </div>
+        Storefront Demo<span>.</span>
+      </a>
+
+      <nav class="nav-menu" id="nav-menu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="shop.html" class="nav-link">Catalogue</a>
+        <a href="custom-import.html" class="nav-link">Custom Import</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="contact.html" class="nav-link">Locations &amp; Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="custom-import.html" class="nav-btn-rfq">
+          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+          </svg>
+          Request Product
+        </a>
+
+        <button class="action-btn cart-toggle-btn" aria-label="Import Request List">
+          <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+          </svg>
+          <span class="cart-count">0</span>
+        </button>
+
+        <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle menu">
+          <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header><div class="demo-banner" role="note">Demo storefront · Products and prices are fictional · Requests stay in your browser</div>
+
+  <!-- Page Header -->
+  <section class="page-header-section">
+    <div class="container">
+      <span class="badge badge-amber" style="margin-bottom: 0.75rem;">Request for Quotation (RFQ)</span>
+      <h1 class="page-header-title">Import Request List</h1>
+      <p class="section-subtitle">
+        Review your selected products and quantities, verify specifications, and copy an itemized sample request.
+      </p>
+    </div>
+  </section>
+
+  <!-- Cart / Request List Content -->
+  <section class="section" style="padding-top: 0;">
+    <div class="container">
+      <div class="cart-page-grid">
+
+        <!-- Cart Items List -->
+        <div class="cart-table-card">
+          <div id="full-cart-items">
+            <!-- Rendered dynamically by JS -->
+          </div>
+
+          <div style="margin-top: 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+            <a href="shop.html" class="btn btn-secondary" style="font-size: 0.9rem;">&larr; Back to Catalogue</a>
+            <button class="btn btn-secondary" style="font-size: 0.9rem; color: var(--accent-rose);" onclick="clearAllCart()">Clear List</button>
+          </div>
+        </div>
+
+        <!-- Order Summary & sample request Sourcing Trigger -->
+        <div class="summary-card">
+          <h3 style="margin-bottom: 1.25rem;">RFQ Summary</h3>
+
+          <div class="summary-line">
+            <span>Estimated Subtotal</span>
+            <span id="page-cart-subtotal" style="font-weight: 700;">UGX 0</span>
+          </div>
+
+          <div class="summary-line">
+            <span>Sourcing Route</span>
+            <span style="color: var(--accent-emerald); font-weight: 700;">global suppliers &rarr; Example City</span>
+          </div>
+
+          <div class="summary-line">
+            <span>Pickup / Drop</span>
+            <span style="color: var(--text-main); font-weight: 600;">Not applicable (demo)</span>
+          </div>
+
+          <div class="form-group" style="margin: 1.25rem 0 0;">
+            <label class="form-label" style="font-size: 0.8rem;">Sourcing Promo Code</label>
+            <div style="display: flex; gap: 0.5rem;">
+              <input type="text" id="promo-code" class="form-input" placeholder="e.g. DEMO10" style="padding: 0.5rem 0.75rem;">
+              <button class="btn btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.85rem;" onclick="applyPromo()">Apply</button>
+            </div>
+          </div>
+
+          <div class="summary-line total">
+            <span>Estimated Total</span>
+            <span id="page-cart-total" style="color: var(--primary-blue);">UGX 0</span>
+          </div>
+
+          <div style="margin-top: 1.25rem; font-size: 0.82rem; color: var(--text-secondary); line-height: 1.45; background: #eff6ff; padding: 0.85rem; border-radius: var(--radius-md); border: 1px solid #bfdbfe;">
+            <strong>Demo only:</strong> This copies an itemized sample request to your clipboard. No business receives it.
+          </div>
+
+          <button class="btn btn-whatsapp" style="width: 100%; margin-top: 1.25rem; padding: 1rem 1.5rem;" onclick="triggerWhatsAppCheckout()">
+            Copy sample request 💬
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide-Over Quote / Import Request Drawer -->
+  <div class="cart-drawer-overlay" id="cart-drawer-overlay">
+    <div class="cart-drawer">
+      <div class="cart-header">
+        <h3 class="cart-title">Import Request List</h3>
+        <button class="close-btn" id="close-cart-btn" aria-label="Close request drawer">&times;</button>
+      </div>
+      <div class="cart-body" id="cart-drawer-items">
+        <!-- Rendered dynamically -->
+      </div>
+      <div class="cart-footer">
+        <div class="cart-total-row">
+          <span>Estimated Total</span>
+          <span class="cart-total-price" id="cart-drawer-subtotal">UGX 0</span>
+        </div>
+        <button class="btn btn-whatsapp" style="width: 100%;" onclick="checkoutViaWhatsApp()">
+          Copy sample request 💬
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><a href="index.html" class="brand-logo" style="color:#fff">Storefront Demo</a><p>An open source storefront with fictional products and prices.</p></div><div class="footer-col"><h5>Explore</h5><a href="shop.html">Catalogue</a><a href="about.html">About</a><a href="contact.html">Demo contact</a></div></div><div class="footer-bottom"><p>Storefront Demo · Sample data · <a href="https://github.com" target="_blank" rel="noopener">Open source</a></p></div></div></footer>
+
+  <script src="script.js"></script>
+  <script>
+    let discount = 0;
+    let appliedCode = '';
+
+    function renderFullCartPage() {
+      const container = document.getElementById('full-cart-items');
+      const subtotalEl = document.getElementById('page-cart-subtotal');
+      const totalEl = document.getElementById('page-cart-total');
+
+      if (cart.items.length === 0) {
+        container.innerHTML = `
+          <div style="text-align: center; padding: 4rem 1rem; color: var(--text-secondary);">
+            <svg width="56" height="56" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="margin: 0 auto 1rem; opacity: 0.4; display: block;">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+            </svg>
+            <h3 style="font-weight: 800; color: var(--text-main); margin-bottom: 0.5rem;">Your Import Request List is empty</h3>
+            <p style="margin-bottom: 1.5rem;">Explore our catalogue or submit a custom product sourcing request.</p>
+            <div style="display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;">
+              <a href="shop.html" class="btn btn-primary" style="font-size: 0.9rem;">Browse Catalogue</a>
+              <a href="custom-import.html" class="btn btn-secondary" style="font-size: 0.9rem;">Custom Sourcing RFQ</a>
+            </div>
+          </div>
+        `;
+        subtotalEl.textContent = 'UGX 0';
+        totalEl.textContent = 'UGX 0';
+        return;
+      }
+
+      container.innerHTML = cart.items.map(item => `
+        <div class="cart-row">
+          <img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)}" style="width: 80px; height: 60px; border-radius: var(--radius-md); object-fit: cover; border: 1px solid #e2e8f0;" onerror="this.src='/assets/images/box.svg'">
+          <div>
+            <div style="font-size: 0.72rem; color: var(--primary-blue); font-weight: 800; text-transform: uppercase;">${escapeHTML(item.brand)} &bull; ${escapeHTML(item.importStatus)}</div>
+            <strong style="font-size: 1.02rem; color: var(--text-main);">${escapeHTML(item.name)}</strong>
+            <p style="font-size: 0.8rem; color: var(--accent-emerald);">global suppliers Factory Verified Sourcing</p>
+          </div>
+          <div style="font-weight: 800; font-family: var(--font-sans); color: var(--primary-blue);">${item.price > 0 ? formatUGX(item.price) : 'Price on Request'}</div>
+          <div class="cart-qty-controls">
+            <button class="qty-btn" onclick="updateAndRender(${Number(item.id) || 0}, -1)">-</button>
+            <span>${Number(item.quantity) || 0}</span>
+            <button class="qty-btn" onclick="updateAndRender(${Number(item.id) || 0}, 1)">+</button>
+          </div>
+          <button class="close-btn" style="color: var(--accent-rose);" onclick="removeAndRender(${Number(item.id) || 0})">&times;</button>
+        </div>
+      `).join('');
+
+      const subtotal = cart.getSubtotal();
+      const total = Math.max(0, subtotal - discount);
+
+      subtotalEl.textContent = subtotal > 0 ? formatUGX(subtotal) : 'RFQ / Quote on Request';
+      totalEl.textContent = total > 0 ? formatUGX(total) : 'RFQ / Quote on Request';
+    }
+
+    function updateAndRender(id, delta) {
+      cart.updateQuantity(id, delta);
+      renderFullCartPage();
+    }
+
+    function removeAndRender(id) {
+      cart.removeItem(id);
+      renderFullCartPage();
+    }
+
+    function clearAllCart() {
+      cart.items = [];
+      cart.save();
+      renderFullCartPage();
+    }
+
+    function applyPromo() {
+      const code = document.getElementById('promo-code').value.trim().toUpperCase();
+      if (code === 'DEMO10' || code === 'DEMO10') {
+        discount = 200000;
+        appliedCode = `${code} (UGX 200,000 Voucher)`;
+        showToast(`Promo voucher ${code} applied (UGX 200,000 OFF)`);
+        renderFullCartPage();
+      } else if (code.length > 0) {
+        showToast('Invalid voucher code. Try "DEMO10"');
+      }
+    }
+
+    function triggerWhatsAppCheckout() {
+      checkoutViaWhatsApp(discount, appliedCode);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderFullCartPage();
+    });
+  </script>
+</body>
+</html>

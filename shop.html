@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Product Catalogue & Sourcing Showcase | Storefront Demo</title>
+  <meta name="description" content="An open source electronics storefront with fictional sample data.">
+  <meta name="keywords" content="open source, storefront demo, sample catalogue">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .shop-header-section {
+      padding: 3.5rem 0 2rem;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border-bottom: 1px solid var(--border-color);
+    }
+    .catalog-controls {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+    }
+    .catalog-search {
+      flex: 1;
+      max-width: 440px;
+      min-width: 0;
+      position: relative;
+    }
+    .catalog-selects {
+      align-items: center;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .catalog-select {
+      padding: 0.65rem 0.85rem;
+    }
+    @media (max-width: 640px) {
+      .catalog-controls {
+        align-items: stretch;
+        display: grid;
+        gap: 0.75rem;
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .catalog-search {
+        max-width: none;
+        width: 100%;
+      }
+      .catalog-selects {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .catalog-select {
+        min-width: 0;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header / Navigation -->
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand-logo">
+        <div class="logo-icon-box">
+          <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+          </svg>
+        </div>
+        Storefront Demo<span>.</span>
+      </a>
+
+      <nav class="nav-menu" id="nav-menu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="shop.html" class="nav-link active">Catalogue</a>
+        <a href="custom-import.html" class="nav-link">Custom Import</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="contact.html" class="nav-link">Locations &amp; Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="custom-import.html" class="nav-btn-rfq">
+          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+          </svg>
+          Request Product
+        </a>
+
+        <button class="action-btn cart-toggle-btn" aria-label="Import Request List">
+          <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+          </svg>
+          <span class="cart-count">0</span>
+        </button>
+
+        <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle menu">
+          <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header><div class="demo-banner" role="note">Demo storefront · Products and prices are fictional · Requests stay in your browser</div>
+
+  <!-- Shop Header & Search Controls -->
+  <section class="shop-header-section">
+    <div class="container">
+      <div class="section-header" style="margin-bottom: 1.5rem;">
+        <span class="badge badge-amber" style="margin-bottom: 0.75rem;">Import-on-Order Catalogue</span>
+        <h1 class="page-header-title">Product Discovery &amp; Sourcing</h1>
+        <p class="section-subtitle">
+          Explore catalogue models sourced directly from global suppliers to Example City. If you need a specific configuration, higher RAM/SSD, or unlisted equipment, submit a custom request.
+        </p>
+      </div>
+
+      <!-- Category Filter Tabs (14 Categorized Channels) -->
+      <div class="filter-tabs" id="category-tabs">
+        <button class="tab-btn active" data-category="all">All Categories</button>
+        <button class="tab-btn" data-category="gaming-laptops">🎮 Gaming Laptops</button>
+        <button class="tab-btn" data-category="normal-laptops">💻 Normal Laptops</button>
+        <button class="tab-btn" data-category="desktops">🖥️ Desktops</button>
+        <button class="tab-btn" data-category="android-phones">📱 Android Phones</button>
+        <button class="tab-btn" data-category="iphones">🍏 iPhones</button>
+        <button class="tab-btn" data-category="ipads">📲 iPads</button>
+        <button class="tab-btn" data-category="tablets">📟 Tablets</button>
+        <button class="tab-btn" data-category="sound-systems">🔊 Sound Systems</button>
+        <button class="tab-btn" data-category="playstations">🕹️ PlayStations</button>
+        <button class="tab-btn" data-category="appliances">🧊 Home Appliances</button>
+        <button class="tab-btn" data-category="photography">📷 Photography Gear</button>
+        <button class="tab-btn" data-category="accessories">🎧 Accessories</button>
+        <button class="tab-btn" data-category="heavy-machinery">⚙️ Heavy Machinery</button>
+        <button class="tab-btn" data-category="custom-imports">📦 Custom Imports</button>
+      </div>
+
+      <!-- Search & Filters Bar -->
+      <div class="catalog-controls">
+        <!-- Live Search -->
+        <div class="catalog-search">
+          <input type="text" id="shop-search" class="form-input" placeholder="Search sample products or categories..." style="padding-left: 2.6rem;">
+          <svg width="18" height="18" fill="none" stroke="var(--text-secondary)" viewBox="0 0 24 24" style="position: absolute; left: 0.9rem; top: 50%; transform: translateY(-50%);">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+        </div>
+
+        <!-- Secondary Controls -->
+        <div class="catalog-selects">
+          <select id="shop-price-range" class="form-input catalog-select">
+            <option value="all">Price: All UGX</option>
+            <option value="under-1m">Under UGX 1,000,000</option>
+            <option value="1m-5m">UGX 1M - UGX 5M</option>
+            <option value="5m-15m">UGX 5M - UGX 15M</option>
+            <option value="over-15m">Over UGX 15M (Machines &amp; Rigs)</option>
+          </select>
+
+          <select id="shop-sort" class="form-input catalog-select">
+            <option value="featured">Sort: Featured</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+            <option value="rating">Highest Rated</option>
+            <option value="name">Name: A to Z</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Active Filters Status Bar -->
+      <div id="active-filters-bar" class="active-filters-bar" style="display: none;">
+        <span style="font-weight: 700; color: var(--text-main);" id="results-count">Showing 0 products</span>
+        <div id="active-chips" style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center;"></div>
+        <button class="reset-filters-btn" id="reset-filters-btn" onclick="resetAllShopFilters()" style="color: var(--accent-rose); font-weight: 700; background: none; font-size: 0.85rem; cursor: pointer; text-decoration: underline; margin-left: auto;">
+          Reset All Filters
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Product Grid -->
+  <section class="section">
+    <div class="container">
+      <div class="products-grid" id="shop-products-container">
+        <!-- Rendered dynamically by script.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Custom Sourcing CTA strip -->
+  <section class="section" style="background-color: #f1f5f9; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); padding: 3.5rem 0;">
+    <div class="container" style="text-align: center; max-width: 800px;">
+      <span class="badge badge-amber" style="margin-bottom: 0.85rem;">Custom Sourcing Guarantee</span>
+      <h2 class="section-title" style="font-size: 2.25rem;">Looking for a specific model or factory equipment?</h2>
+      <p class="section-subtitle" style="margin-bottom: 1.75rem;">
+        Storefront Demo directly connects Example Countryn buyers with global suppliers's top electronic and industrial markets. We inspect, handle customs clearance, and import directly to Example City.
+      </p>
+      <div class="custom-import-actions" style="justify-content: center;">
+        <a href="custom-import.html" class="btn btn-primary">
+          Submit Custom Import Request &rarr;
+        </a>
+        <a href="contact.html" target="_blank" class="btn btn-whatsapp">
+          Try sample enquiry 💬
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide-Over Quote / Import Request Drawer -->
+  <div class="cart-drawer-overlay" id="cart-drawer-overlay">
+    <div class="cart-drawer">
+      <div class="cart-header">
+        <h3 class="cart-title">Import Request List</h3>
+        <button class="close-btn" id="close-cart-btn" aria-label="Close request drawer">&times;</button>
+      </div>
+      <div class="cart-body" id="cart-drawer-items">
+        <!-- Rendered dynamically -->
+      </div>
+      <div class="cart-footer">
+        <div class="cart-total-row">
+          <span>Estimated Total</span>
+          <span class="cart-total-price" id="cart-drawer-subtotal">UGX 0</span>
+        </div>
+        <button class="btn btn-whatsapp" style="width: 100%; margin-bottom: 0.5rem;" onclick="checkoutViaWhatsApp()">
+          Copy sample request 💬
+        </button>
+        <a href="cart.html" class="btn btn-secondary" style="width: 100%; font-size: 0.85rem;">
+          View Full Request Summary
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><a href="index.html" class="brand-logo" style="color:#fff">Storefront Demo</a><p>An open source storefront with fictional products and prices.</p></div><div class="footer-col"><h5>Explore</h5><a href="shop.html">Catalogue</a><a href="about.html">About</a><a href="contact.html">Demo contact</a></div></div><div class="footer-bottom"><p>Storefront Demo · Sample data · <a href="https://github.com" target="_blank" rel="noopener">Open source</a></p></div></div></footer>
+
+  <script src="script.js"></script>
+  <script>
+    const filterState = {
+      category: 'all',
+      search: '',
+      price: 'all',
+      sort: 'featured'
+    };
+
+    function applyShopFilters() {
+      let filtered = [...PRODUCTS];
+
+      // 1. Category Filter
+      if (filterState.category !== 'all') {
+        const cat = filterState.category.toLowerCase();
+        filtered = filtered.filter(p => p.category.toLowerCase() === cat);
+      }
+
+      // 2. Keyword Search Filter
+      if (filterState.search.trim() !== '') {
+        const q = filterState.search.toLowerCase().trim();
+        filtered = filtered.filter(p =>
+          p.name.toLowerCase().includes(q) ||
+          p.brand.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q) ||
+          p.description.toLowerCase().includes(q) ||
+          (p.specs && p.specs.some(s => s.toLowerCase().includes(q)))
+        );
+      }
+
+      // 3. Price Range Filter (UGX)
+      if (filterState.price !== 'all') {
+        if (filterState.price === 'under-1m') {
+          filtered = filtered.filter(p => p.price > 0 && p.price < 1000000);
+        } else if (filterState.price === '1m-5m') {
+          filtered = filtered.filter(p => p.price >= 1000000 && p.price <= 5000000);
+        } else if (filterState.price === '5m-15m') {
+          filtered = filtered.filter(p => p.price > 5000000 && p.price <= 15000000);
+        } else if (filterState.price === 'over-15m') {
+          filtered = filtered.filter(p => p.price > 15000000 || p.price === 0);
+        }
+      }
+
+      // 4. Sorting Engine
+      if (filterState.sort === 'price-low') {
+        filtered.sort((a, b) => (a.price || 0) - (b.price || 0));
+      } else if (filterState.sort === 'price-high') {
+        filtered.sort((a, b) => (b.price || 0) - (a.price || 0));
+      } else if (filterState.sort === 'rating') {
+        filtered.sort((a, b) => b.rating - a.rating);
+      } else if (filterState.sort === 'name') {
+        filtered.sort((a, b) => a.name.localeCompare(b.name));
+      }
+
+      // 5. Render Filtered Cards
+      renderProducts(filtered, 'shop-products-container');
+      updateFilterUI(filtered.length);
+    }
+
+    function updateFilterUI(count) {
+      const bar = document.getElementById('active-filters-bar');
+      const countEl = document.getElementById('results-count');
+      const chipsEl = document.getElementById('active-chips');
+
+      const isFiltered = filterState.category !== 'all' ||
+                         filterState.search !== '' ||
+                         filterState.price !== 'all' ||
+                         filterState.sort !== 'featured';
+
+      if (bar) {
+        bar.style.display = 'flex';
+        countEl.textContent = `Showing ${count} product${count === 1 ? '' : 's'}`;
+
+        let chipsHtml = '';
+        if (filterState.category !== 'all') {
+          chipsHtml += `
+            <span class="filter-chip">
+              Category: ${escapeHTML(filterState.category.replace('-', ' ').toUpperCase())}
+              <span class="filter-chip-remove" onclick="setCategoryFilter('all')">&times;</span>
+            </span>
+          `;
+        }
+        if (filterState.search !== '') {
+          chipsHtml += `
+            <span class="filter-chip">
+              Search: "${escapeHTML(filterState.search)}"
+              <span class="filter-chip-remove" onclick="clearSearchFilter()">&times;</span>
+            </span>
+          `;
+        }
+        if (filterState.price !== 'all') {
+          chipsHtml += `
+            <span class="filter-chip">
+              Price: ${escapeHTML(filterState.price.toUpperCase())}
+              <span class="filter-chip-remove" onclick="setPriceFilter('all')">&times;</span>
+            </span>
+          `;
+        }
+        chipsEl.innerHTML = chipsHtml;
+
+        const resetBtn = document.getElementById('reset-filters-btn');
+        if (resetBtn) resetBtn.style.display = isFiltered ? 'inline-block' : 'none';
+      }
+    }
+
+    function setCategoryFilter(cat) {
+      filterState.category = cat;
+      const tabBtns = document.querySelectorAll('#category-tabs .tab-btn');
+      tabBtns.forEach(btn => {
+        if (btn.dataset.category === cat) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+      applyShopFilters();
+    }
+
+    function clearSearchFilter() {
+      filterState.search = '';
+      const searchInput = document.getElementById('shop-search');
+      if (searchInput) searchInput.value = '';
+      applyShopFilters();
+    }
+
+    function setPriceFilter(val) {
+      filterState.price = val;
+      const priceSelect = document.getElementById('shop-price-range');
+      if (priceSelect) priceSelect.value = val;
+      applyShopFilters();
+    }
+
+    function resetAllShopFilters() {
+      filterState.category = 'all';
+      filterState.search = '';
+      filterState.price = 'all';
+      filterState.sort = 'featured';
+
+      const searchInput = document.getElementById('shop-search');
+      if (searchInput) searchInput.value = '';
+
+      const priceSelect = document.getElementById('shop-price-range');
+      if (priceSelect) priceSelect.value = 'all';
+
+      const sortSelect = document.getElementById('shop-sort');
+      if (sortSelect) sortSelect.value = 'featured';
+
+      setCategoryFilter('all');
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      await fetchProductsJSON();
+
+      const categoryTabs = document.getElementById('category-tabs');
+      const knownCategories = new Set(
+        [...categoryTabs.querySelectorAll('.tab-btn')].map(btn => btn.dataset.category)
+      );
+      [...new Set(PRODUCTS.map(product => product.category))].sort().forEach(category => {
+        if (knownCategories.has(category)) return;
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'tab-btn';
+        button.dataset.category = category;
+        button.textContent = category.split('-').map(part => part.charAt(0).toUpperCase() + part.slice(1)).join(' ');
+        categoryTabs.appendChild(button);
+      });
+
+      const tabBtns = document.querySelectorAll('#category-tabs .tab-btn');
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          setCategoryFilter(btn.dataset.category);
+        });
+      });
+
+      const searchInput = document.getElementById('shop-search');
+      if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+          filterState.search = e.target.value;
+          applyShopFilters();
+        });
+      }
+
+      const priceSelect = document.getElementById('shop-price-range');
+      if (priceSelect) {
+        priceSelect.addEventListener('change', (e) => {
+          filterState.price = e.target.value;
+          applyShopFilters();
+        });
+      }
+
+      const sortSelect = document.getElementById('shop-sort');
+      if (sortSelect) {
+        sortSelect.addEventListener('change', (e) => {
+          filterState.sort = e.target.value;
+          applyShopFilters();
+        });
+      }
+
+      const urlParams = new URLSearchParams(window.location.search);
+      const catParam = urlParams.get('cat');
+      if (catParam) {
+        setCategoryFilter(catParam.toLowerCase());
+      } else {
+        applyShopFilters();
+      }
+    });
+  </script>
+</body>
+</html>

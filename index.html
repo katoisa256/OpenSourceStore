@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Storefront Demo | Sourcing & Importing Gadgets, Electronics & Machines from global suppliers to Example Country</title>
+  <meta name="description" content="An open source electronics storefront with fictional sample data.">
+  <meta name="keywords" content="open source, storefront demo, sample catalogue">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Header / Navigation -->
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand-logo">
+        <div class="logo-icon-box">
+          <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+          </svg>
+        </div>
+        Storefront Demo<span>.</span>
+      </a>
+
+      <nav class="nav-menu" id="nav-menu">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="shop.html" class="nav-link">Catalogue</a>
+        <a href="custom-import.html" class="nav-link">Custom Import</a>
+        <a href="#how-it-works" class="nav-link">How It Works</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="contact.html" class="nav-link">Locations &amp; Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="custom-import.html" class="nav-btn-rfq">
+          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+          </svg>
+          Request Product
+        </a>
+
+        <button class="action-btn cart-toggle-btn" aria-label="Import Request List">
+          <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+          </svg>
+          <span class="cart-count">0</span>
+        </button>
+
+        <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle navigation menu">
+          <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header><div class="demo-banner" role="note">Demo storefront · Products and prices are fictional · Requests stay in your browser</div>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <span class="badge badge-amber">
+          <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          Open Source &bull; Sample Electronics Storefront
+        </span>
+        <h1 class="hero-title">Explore a <span>Sample Electronics</span> Storefront</h1>
+        <p class="hero-description">
+          Browse fictional products, try the request list, and manage the catalogue through a simple dashboard. This project is ready to adapt for your own store.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="custom-import.html" class="btn btn-primary">
+            Request a Product
+            <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+            </svg>
+          </a>
+          <a href="shop.html" class="btn btn-secondary">
+            Explore Showcase Catalogue
+          </a>
+        </div>
+
+        <div class="hero-trust-bar">
+          <div class="hero-trust-item">
+            <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+            Fictional Products
+          </div>
+          <div class="hero-trust-item">
+            <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+            Demo Request Flow
+          </div>
+          <div class="hero-trust-item">
+            <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+            Open Source Code
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-image-wrapper">
+        <div class="hero-image-card">
+          <img src="/assets/images/laptop.svg" alt="Storefront Demo Gaming Laptops and Global Sourcing">
+          <div class="hero-floating-badge">
+            <div class="hero-floating-badge-text">
+              <h4>Can't find what you're looking for?</h4>
+              <p>Try the sample request form.</p>
+            </div>
+            <a href="custom-import.html" class="btn btn-primary hero-floating-btn">
+              Request Custom RFQ
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Primary Categories Showcase -->
+  <section class="section" style="background-color: #ffffff; border-bottom: 1px solid var(--border-color);">
+    <div class="container">
+      <div class="section-header flex-between">
+        <div>
+          <span class="badge badge-blue" style="margin-bottom: 0.75rem;">Sourcing Categories</span>
+          <h2 class="section-title">Explore Import Categories</h2>
+          <p class="section-subtitle">Browse categories filled with fictional examples.</p>
+        </div>
+        <a href="shop.html" class="btn btn-secondary">View All 14 Categories &rarr;</a>
+      </div>
+
+      <div class="category-showcase-grid">
+        <!-- 1. Gaming Laptops (First & Most Prominent) -->
+        <a href="shop.html?cat=gaming-laptops" class="category-card featured-card">
+          <span class="badge badge-amber" style="margin-bottom: 0.5rem; font-size: 0.68rem;">Sample category</span>
+          <span class="category-card-icon">🎮</span>
+          <h3 class="category-card-title">Gaming Laptops</h3>
+          <p class="category-card-subtitle">Fictional portable gaming computers</p>
+          <span class="category-card-link">Explore Gaming &rarr;</span>
+        </a>
+
+        <!-- 2. Normal Laptops -->
+        <a href="shop.html?cat=normal-laptops" class="category-card">
+          <span class="category-card-icon">💻</span>
+          <h3 class="category-card-title">Normal Laptops</h3>
+          <p class="category-card-subtitle">Sample laptops for work and study</p>
+          <span class="category-card-link">View Laptops &rarr;</span>
+        </a>
+
+        <!-- 3. Desktops -->
+        <a href="shop.html?cat=desktops" class="category-card">
+          <span class="category-card-icon">🖥️</span>
+          <h3 class="category-card-title">Desktops &amp; All-in-Ones</h3>
+          <p class="category-card-subtitle">Sample desktop computers</p>
+          <span class="category-card-link">View Desktops &rarr;</span>
+        </a>
+
+        <!-- 4. Android Phones -->
+        <a href="shop.html?cat=android-phones" class="category-card">
+          <span class="category-card-icon">📱</span>
+          <h3 class="category-card-title">Android Phones</h3>
+          <p class="category-card-subtitle">Fictional Android devices</p>
+          <span class="category-card-link">View Android &rarr;</span>
+        </a>
+
+        <!-- 5. iPhones -->
+        <a href="shop.html?cat=iphones" class="category-card">
+          <span class="category-card-icon">🍏</span>
+          <h3 class="category-card-title">iPhones</h3>
+          <p class="category-card-subtitle">Fictional smartphone listings</p>
+          <span class="category-card-link">View iPhones &rarr;</span>
+        </a>
+
+        <!-- 6. iPads -->
+        <a href="shop.html?cat=ipads" class="category-card">
+          <span class="category-card-icon">📲</span>
+          <h3 class="category-card-title">iPads</h3>
+          <p class="category-card-subtitle">Sample tablets for creative work</p>
+          <span class="category-card-link">View iPads &rarr;</span>
+        </a>
+
+        <!-- 7. Sound Systems -->
+        <a href="shop.html?cat=sound-systems" class="category-card">
+          <span class="category-card-icon">🔊</span>
+          <h3 class="category-card-title">Sound Systems &amp; Audio</h3>
+          <p class="category-card-subtitle">Sample speakers and audio gear</p>
+          <span class="category-card-link">View Audio &rarr;</span>
+        </a>
+
+        <!-- 8. PlayStations -->
+        <a href="shop.html?cat=playstations" class="category-card">
+          <span class="category-card-icon">🕹️</span>
+          <h3 class="category-card-title">PlayStations &amp; Consoles</h3>
+          <p class="category-card-subtitle">Fictional game consoles</p>
+          <span class="category-card-link">View Consoles &rarr;</span>
+        </a>
+
+        <!-- 9. Commercial Heavy Machines -->
+        <a href="shop.html?cat=heavy-machinery" class="category-card featured-card">
+          <span class="badge badge-emerald" style="margin-bottom: 0.5rem; font-size: 0.68rem;">Sample category</span>
+          <span class="category-card-icon">🏭</span>
+          <h3 class="category-card-title">Heavy Machines</h3>
+          <p class="category-card-subtitle">Sample workshop equipment</p>
+          <span class="category-card-link">View Machinery &rarr;</span>
+        </a>
+
+        <!-- 10. Custom Imports -->
+        <a href="custom-import.html" class="category-card">
+          <span class="category-card-icon">📦</span>
+          <h3 class="category-card-title">Custom / Other Imports</h3>
+          <p class="category-card-subtitle">Any electronics, machinery or components sourced</p>
+          <span class="category-card-link">Submit Request &rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Catalogue Showcase Grid -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header flex-between">
+        <div>
+          <span class="badge badge-blue" style="margin-bottom: 0.75rem;">Showcase Highlights</span>
+          <h2 class="section-title">Popular Import Examples</h2>
+          <p class="section-subtitle">
+            All items are available to order from our verified global suppliers supplier network. Request an instant quote or submit your custom specs.
+          </p>
+        </div>
+        <a href="shop.html" class="btn btn-secondary">Browse Full Catalogue &rarr;</a>
+      </div>
+
+      <div class="products-grid" id="products-container">
+        <!-- Rendered dynamically by script.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works 4-Step Process -->
+  <section class="section" id="how-it-works" style="background-color: #ffffff; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+    <div class="container">
+      <div class="section-header center">
+        <span class="badge badge-blue" style="margin-bottom: 0.75rem;">Seamless 4-Step Process</span>
+        <h2 class="section-title">How Storefront Demo Works</h2>
+        <p class="section-subtitle">We make sourcing and importing high-value gadgets, electronics, and machines from global suppliers to Example Country transparent, reliable, and straightforward.</p>
+      </div>
+
+      <div class="how-it-works-grid">
+        <div class="step-card">
+          <div class="step-number">01</div>
+          <h3 class="step-title">Tell Us What You Need</h3>
+          <p class="step-desc">
+            Provide the product name, model, desired specifications, target budget, reference link, or photos via our form or sample request.
+          </p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">02</div>
+          <h3 class="step-title">We Source It in global suppliers</h3>
+          <p class="step-desc">
+            Storefront Demo searches our verified manufacturer and supplier network across global suppliers to locate genuine products with the best pricing.
+          </p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">03</div>
+          <h3 class="step-title">Get Your Quote &amp; Terms</h3>
+          <p class="step-desc">
+            Receive an itemized quote detailing product specifications, logistics breakdown, customs handling, and import timelines.
+          </p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">04</div>
+          <h3 class="step-title">We Import &amp; Deliver</h3>
+          <p class="step-desc">
+            Upon order confirmation, your product is inspected at origin, safely shipped to Example Country, and made ready for pickup or doorstep delivery in Example City.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Custom Import Dedicated Banner -->
+  <section class="section">
+    <div class="container">
+      <div class="custom-import-banner">
+        <div class="custom-import-grid">
+          <div>
+            <span class="badge badge-amber" style="margin-bottom: 1rem;">Try the Demo Flow</span>
+            <h2>Can't Find What You're Looking For?</h2>
+            <p>
+              Use the sample form to prepare a request for a fictional product. The demo copies your request locally; it does not contact a supplier or submit an order.
+            </p>
+
+            <div class="custom-import-features">
+              <div class="custom-import-feature-item">
+                <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                Custom Hardware &amp; Specs
+              </div>
+              <div class="custom-import-feature-item">
+                <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                Fictional Catalogue
+              </div>
+              <div class="custom-import-feature-item">
+                <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                Editable Products
+              </div>
+              <div class="custom-import-feature-item">
+                <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                Local Request Preview
+              </div>
+            </div>
+
+            <div class="custom-import-actions">
+              <a href="custom-import.html" class="btn btn-primary">
+                Submit Custom Import Request
+                <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              </a>
+              <a href="contact.html" target="_blank" class="btn btn-whatsapp">
+                Try sample enquiry 💬
+              </a>
+            </div>
+          </div>
+
+          <div class="custom-import-checklist-card">
+            <h3 style="font-size: 1.25rem; font-weight: 800; color: #ffffff; margin-bottom: 0.75rem;">Quick Sourcing Checklist</h3>
+            <p style="font-size: 0.88rem; color: #94a3b8; margin-bottom: 1.25rem;">When requesting a custom quote, please share as much detail as possible:</p>
+            <ul style="display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.9rem; color: #cbd5e1;">
+              <li style="display: flex; align-items: flex-start; gap: 0.5rem;">
+                <span style="color: #38bdf8; font-weight: 700;">1.</span> Exact product name, brand &amp; model number
+              </li>
+              <li style="display: flex; align-items: flex-start; gap: 0.5rem;">
+                <span style="color: #38bdf8; font-weight: 700;">2.</span> Technical specifications (e.g. RAM, GPU, Voltage, Capacity)
+              </li>
+              <li style="display: flex; align-items: flex-start; gap: 0.5rem;">
+                <span style="color: #38bdf8; font-weight: 700;">3.</span> Quantity required &amp; target budget
+              </li>
+              <li style="display: flex; align-items: flex-start; gap: 0.5rem;">
+                <span style="color: #38bdf8; font-weight: 700;">4.</span> Web link or reference photo (optional)
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section"><div class="container"><div class="section-header center"><span class="badge badge-blue">Open source demo</span><h2 class="section-title">Adapt this storefront</h2><p class="section-subtitle">The catalogue and request flow are examples. Use the dashboard to add your own products, then connect a real contact service when you are ready.</p><a class="btn btn-primary" href="about.html">Learn about the project</a></div></div></section>
+  <!-- Slide-Over Quote / Import Request Drawer -->
+  <div class="cart-drawer-overlay" id="cart-drawer-overlay">
+    <div class="cart-drawer">
+      <div class="cart-header">
+        <h3 class="cart-title">Import Request List</h3>
+        <button class="close-btn" id="close-cart-btn" aria-label="Close request drawer">&times;</button>
+      </div>
+      <div class="cart-body" id="cart-drawer-items">
+        <!-- Rendered dynamically -->
+      </div>
+      <div class="cart-footer">
+        <div class="cart-total-row">
+          <span>Estimated Total</span>
+          <span class="cart-total-price" id="cart-drawer-subtotal">UGX 0</span>
+        </div>
+        <p style="font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 0.85rem; line-height: 1.4;">
+          *Submitting your list sends an itemized RFQ directly to Demo Team on sample request for confirmed quotes and global suppliers shipping schedules.
+        </p>
+        <button class="btn btn-whatsapp" style="width: 100%; margin-bottom: 0.5rem;" onclick="checkoutViaWhatsApp()">
+          Copy sample request 💬
+        </button>
+        <a href="cart.html" class="btn btn-secondary" style="width: 100%; font-size: 0.85rem;">
+          View Full Request Summary
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><a href="index.html" class="brand-logo" style="color:#fff">Storefront Demo</a><p>An open source storefront with fictional products and prices.</p></div><div class="footer-col"><h5>Explore</h5><a href="shop.html">Catalogue</a><a href="about.html">About</a><a href="contact.html">Demo contact</a></div></div><div class="footer-bottom"><p>Storefront Demo · Sample data · <a href="https://github.com" target="_blank" rel="noopener">Open source</a></p></div></div></footer>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      await fetchProductsJSON();
+      // Render featured showcase: prioritize gaming laptops + diverse top picks
+      const featured = PRODUCTS.slice(0, 8);
+      renderProducts(featured, 'products-container');
+    });
+  </script>
+</body>
+</html>
