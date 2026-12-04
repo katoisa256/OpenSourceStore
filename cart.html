@@ -3,6 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f3f1">
+  <link rel="icon" href="/assets/logo-icon-assets/website/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/logo-icon-assets/website/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/logo-icon-assets/website/apple-touch-icon.png">
+  <script src="theme.js"></script>
   <title>Import Request List & RFQ Summary | Kato Store</title>
   <meta name="description" content="Shop electronics and request a quote on WhatsApp.">
   <meta name="keywords" content="electronics, laptops, phones, audio, catalogue">
@@ -113,11 +118,10 @@
   <header class="site-header">
     <div class="container navbar">
       <a href="index.html" class="brand-logo">
-        <div class="logo-icon-box">
-          <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
-          </svg>
-        </div>
+        <span class="logo-icon-box" aria-hidden="true">
+          <img class="brand-mark-light" src="/assets/logo-icon-assets/light/logo.svg" alt="" width="38" height="38">
+          <img class="brand-mark-dark" src="/assets/logo-icon-assets/dark/logo.svg" alt="" width="38" height="38">
+        </span>
         Kato Store<span>.</span>
       </a>
 
@@ -137,7 +141,11 @@
           Request Product
         </a>
 
-        <button class="action-btn cart-toggle-btn" aria-label="Import Request List">
+<button type="button" class="theme-toggle" aria-label="Switch theme" title="Switch theme">
+          <span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark</span>
+        </button>
+
+                <button class="action-btn cart-toggle-btn" aria-label="Import Request List">
           <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
           </svg>
@@ -195,7 +203,7 @@
             <span id="page-cart-total" style="color: var(--primary-blue);">UGX 0</span>
           </div>
 
-          <div style="margin-top: 1.25rem; font-size: 0.82rem; color: var(--text-secondary); line-height: 1.45; background: #eff6ff; padding: 0.85rem; border-radius: var(--radius-md); border: 1px solid #bfdbfe;">
+          <div class="cart-help-note" style="margin-top: 1.25rem; font-size: 0.82rem; color: var(--text-secondary); line-height: 1.45; background: #eff6ff; padding: 0.85rem; border-radius: var(--radius-md); border: 1px solid #bfdbfe;">
             Listed prices are indicative. We will confirm availability and final pricing with you on WhatsApp.
           </div>
 
@@ -231,7 +239,7 @@
   </div>
 
   <!-- Footer -->
-  <footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><a href="index.html" class="brand-logo">Kato Store<span>.</span></a><p>Explore technology and ask for a quote when you find something you like.</p></div><div class="footer-col"><h5>Explore</h5><a href="shop.html">Catalogue</a><a href="about.html">About</a><a href="contact.html">Contact</a></div><div class="footer-col"><h5>Get in touch</h5><a href="https://wa.me/256705207718" target="_blank" rel="noopener noreferrer">WhatsApp: 0705 207 718</a><a href="custom-import.html">Request a product</a></div></div><div class="footer-bottom"><p>© 2026 Kato Store · Created by Kato Isa Omoding</p></div></div></footer>
+  <footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><a href="index.html" class="brand-logo"><img class="footer-logo-mark" src="/assets/logo-icon-assets/dark/logo.svg" alt="" width="38" height="38">Kato Store<span>.</span></a><p>Explore technology and ask for a quote when you find something you like.</p></div><div class="footer-col"><h5>Explore</h5><a href="shop.html">Catalogue</a><a href="about.html">About</a><a href="contact.html">Contact</a></div><div class="footer-col"><h5>Get in touch</h5><a href="https://wa.me/256705207718" target="_blank" rel="noopener noreferrer">WhatsApp: 0705 207 718</a><a href="custom-import.html">Request a product</a></div></div><div class="footer-bottom"><p>© 2026 Kato Store · Created by Kato Isa Omoding</p></div></div></footer>
 
   <script src="script.js"></script>
   <script>

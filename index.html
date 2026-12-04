@@ -3,6 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f3f1">
+  <link rel="icon" href="/assets/logo-icon-assets/website/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/logo-icon-assets/website/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/logo-icon-assets/website/apple-touch-icon.png">
+  <script src="theme.js"></script>
   <title>Kato Store | Electronics, accessories and product sourcing</title>
   <meta name="description" content="Shop electronics and request a quote on WhatsApp.">
   <meta name="keywords" content="electronics, laptops, phones, audio, catalogue">
@@ -14,11 +19,10 @@
   <header class="site-header">
     <div class="container navbar">
       <a href="index.html" class="brand-logo">
-        <div class="logo-icon-box">
-          <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
-          </svg>
-        </div>
+        <span class="logo-icon-box" aria-hidden="true">
+          <img class="brand-mark-light" src="/assets/logo-icon-assets/light/logo.svg" alt="" width="38" height="38">
+          <img class="brand-mark-dark" src="/assets/logo-icon-assets/dark/logo.svg" alt="" width="38" height="38">
+        </span>
         Kato Store<span>.</span>
       </a>
 
@@ -38,7 +42,11 @@
           Request Product
         </a>
 
-        <button class="action-btn cart-toggle-btn" aria-label="Import Request List">
+<button type="button" class="theme-toggle" aria-label="Switch theme" title="Switch theme">
+          <span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark</span>
+        </button>
+
+                <button class="action-btn cart-toggle-btn" aria-label="Import Request List">
           <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
           </svg>
@@ -54,8 +62,8 @@
     </div>
   </header>
   <main>
-    <section class="editorial-hero"><div class="container editorial-hero-inner"><div class="editorial-copy"><span class="eyebrow">Everyday technology, thoughtfully sourced</span><h1>Find your next <em>favorite thing.</em></h1><p>Explore laptops, phones, audio and more. Pick what you love and ask us for a current quote on WhatsApp.</p><div class="editorial-actions"><a class="btn btn-primary" href="shop.html">Explore the collection <span aria-hidden="true">↗</span></a><a class="text-link" href="custom-import.html">Need something specific? →</a></div><div class="editorial-proof"><span>14 curated categories</span><span>Personal sourcing help</span><span>Quote before you commit</span></div></div><div class="editorial-visual"><img src="/assets/images/generated/hero-electronics.png" alt="Unbranded laptop, phone, camera, headphones and speaker" fetchpriority="high"><div class="hero-mini-card"><span class="mini-icon">↗</span><span><strong>Find your fit</strong><small>Browse the collection</small></span></div></div></div></section>
-    <section class="browse-section" id="categories"><div class="container"><div class="browse-heading"><div><span class="eyebrow">Browse your way</span><h2>Discover by category</h2><p>Good finds, all in one place.</p></div><a class="text-link" href="shop.html">View all products →</a></div><div class="browse-layout"><aside class="category-rail" aria-label="Product categories"><a class="rail-link selected" href="shop.html">All products <span>↗</span></a><a class="rail-link" href="shop.html?cat=gaming-laptops">Laptops <span>⌁</span></a><a class="rail-link" href="shop.html?cat=android-phones">Android phones <span>⌁</span></a><a class="rail-link" href="shop.html?cat=smartphones">Smartphones <span>⌁</span></a><a class="rail-link" href="shop.html?cat=sound-systems">Audio <span>⌁</span></a><a class="rail-link" href="shop.html?cat=photography">Cameras <span>⌁</span></a><a class="rail-link" href="shop.html?cat=accessories">Accessories <span>⌁</span></a><div class="rail-promo"><span>Looking for more?</span><strong>Tell us what you need.</strong><a href="custom-import.html">Make a request ↗</a></div></aside><div class="browse-products"><div class="browse-toolbar"><span>Featured picks</span><span>Explore the collection</span></div><div class="products-grid" id="products-container"></div></div></div></div></section>
+    <section class="editorial-hero"><div class="container editorial-hero-inner"><div class="editorial-copy"><span class="eyebrow">Everyday technology, thoughtfully sourced</span><h1>Find your next <em>favorite thing.</em></h1><p>Explore laptops, phones, audio and more. Pick what you love and ask us for a current quote on WhatsApp.</p><div class="editorial-actions"><a class="btn btn-primary" href="shop.html">Explore the collection <span aria-hidden="true">↗</span></a><a class="text-link" href="custom-import.html">Need something specific? →</a></div><div class="editorial-proof"><span>14 curated categories</span><span>Help finding a product</span><span>Quote before you commit</span></div></div><div class="editorial-visual"><img src="/assets/images/generated/hero-electronics.png" alt="Unbranded laptop, phone, camera, headphones and speaker" fetchpriority="high"><div class="hero-mini-card"><span class="mini-icon">↗</span><span><strong>Find your fit</strong><small>Browse the collection</small></span></div></div></div></section>
+    <section class="browse-section" id="categories"><div class="container"><div class="browse-heading"><div><span class="eyebrow">Browse your way</span><h2>Discover by category</h2><p>Good finds, all in one place.</p></div><a class="text-link" href="shop.html">View all products →</a></div><div class="browse-layout"><aside class="category-rail" aria-label="Product categories"><button type="button" class="rail-link selected" data-home-category="all" aria-pressed="true">All products <span>↗</span></button><button type="button" class="rail-link" data-home-category="laptops" aria-pressed="false">Laptops <span>⌁</span></button><button type="button" class="rail-link" data-home-category="phones" aria-pressed="false">Phones <span>⌁</span></button><button type="button" class="rail-link" data-home-category="tablets" aria-pressed="false">Tablets <span>⌁</span></button><button type="button" class="rail-link" data-home-category="sound-systems" aria-pressed="false">Audio <span>⌁</span></button><button type="button" class="rail-link" data-home-category="photography" aria-pressed="false">Cameras <span>⌁</span></button><button type="button" class="rail-link" data-home-category="accessories" aria-pressed="false">Accessories <span>⌁</span></button><div class="rail-promo"><span>Looking for more?</span><strong>Tell us what you need.</strong><a href="custom-import.html">Make a request ↗</a></div></aside><div class="browse-products"><div class="browse-toolbar"><span id="home-category-title">All products</span><span id="home-category-count" role="status" aria-live="polite"></span></div><div class="products-grid" id="products-container"></div></div></div></div></section>
     <section class="contact-strip"><div class="container contact-strip-inner"><div><span class="eyebrow">Need a hand?</span><h2>Looking for something specific?</h2><p>Send us the details and we'll help you find a fit.</p></div><a class="btn btn-primary" href="https://wa.me/256705207718?text=Hello%2C%20I%27m%20looking%20for%20a%20product." target="_blank" rel="noopener noreferrer">Chat on WhatsApp ↗</a></div></section>
   </main>
 
@@ -88,16 +96,32 @@
   </div>
 
   <!-- Footer -->
-  <footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><a href="index.html" class="brand-logo">Kato Store<span>.</span></a><p>Explore technology and ask for a quote when you find something you like.</p></div><div class="footer-col"><h5>Explore</h5><a href="shop.html">Catalogue</a><a href="about.html">About</a><a href="contact.html">Contact</a></div><div class="footer-col"><h5>Get in touch</h5><a href="https://wa.me/256705207718" target="_blank" rel="noopener noreferrer">WhatsApp: 0705 207 718</a><a href="custom-import.html">Request a product</a></div></div><div class="footer-bottom"><p>© 2026 Kato Store · Created by Kato Isa Omoding</p></div></div></footer>
+  <footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><a href="index.html" class="brand-logo"><img class="footer-logo-mark" src="/assets/logo-icon-assets/dark/logo.svg" alt="" width="38" height="38">Kato Store<span>.</span></a><p>Explore technology and ask for a quote when you find something you like.</p></div><div class="footer-col"><h5>Explore</h5><a href="shop.html">Catalogue</a><a href="about.html">About</a><a href="contact.html">Contact</a></div><div class="footer-col"><h5>Get in touch</h5><a href="https://wa.me/256705207718" target="_blank" rel="noopener noreferrer">WhatsApp: 0705 207 718</a><a href="custom-import.html">Request a product</a></div></div><div class="footer-bottom"><p>© 2026 Kato Store · Created by Kato Isa Omoding</p></div></div></footer>
 
   <script src="script.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', async () => {
       await fetchProductsJSON();
-      // Render featured showcase: prioritize gaming laptops + diverse top picks
-      const featuredIds = [101, 104, 109, 112, 111, 106, 108, 110];
-      const featured = featuredIds.map((id) => PRODUCTS.find((product) => product.id === id)).filter(Boolean);
-      renderProducts(featured, 'products-container');
+      const groups = {
+        laptops: ['gaming-laptops', 'normal-laptops'],
+        phones: ['android-phones', 'smartphones'],
+        tablets: ['creative-tablets', 'tablets']
+      };
+      const buttons = [...document.querySelectorAll('[data-home-category]')];
+      function selectCategory(button) {
+        const category = button.dataset.homeCategory;
+        const matching = category === 'all' ? PRODUCTS : PRODUCTS.filter(product => (groups[category] || [category]).includes(product.category));
+        buttons.forEach(item => {
+          const selected = item === button;
+          item.classList.toggle('selected', selected);
+          item.setAttribute('aria-pressed', String(selected));
+        });
+        document.getElementById('home-category-title').textContent = button.firstChild.textContent.trim();
+        document.getElementById('home-category-count').textContent = `${matching.length} product${matching.length === 1 ? '' : 's'}`;
+        renderProducts(matching, 'products-container');
+      }
+      buttons.forEach(button => button.addEventListener('click', () => selectCategory(button)));
+      selectCategory(buttons[0]);
     });
   </script>
 </body>

@@ -4,6 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f5f3f1">
+  <link rel="icon" href="/assets/logo-icon-assets/website/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/logo-icon-assets/website/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/logo-icon-assets/website/apple-touch-icon.png">
+  <script src="theme.js"></script>
   <title>Catalogue Admin | Kato Store</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="admin.css">
@@ -11,10 +16,15 @@
 <body class="admin-page">
   <header class="admin-header">
     <a class="admin-brand" href="index.html" aria-label="Kato Store home">
-      <span class="admin-brand-mark">U</span>
+      <span class="admin-brand-mark" aria-hidden="true">
+          <img class="brand-mark-light" src="/assets/logo-icon-assets/light/logo.svg" alt="" width="38" height="38">
+          <img class="brand-mark-dark" src="/assets/logo-icon-assets/dark/logo.svg" alt="" width="38" height="38">
+        </span>
       <span>Kato Store <small>CATALOGUE ADMIN</small></span>
     </a>
-    <a class="admin-store-link" href="index.html">View store <span aria-hidden="true">↗</span></a>
+    <div class="admin-header-actions"><button type="button" class="theme-toggle" aria-label="Switch theme" title="Switch theme">
+          <span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark</span>
+        </button><a class="admin-store-link" href="index.html">View store <span aria-hidden="true">↗</span></a></div>
   </header>
 
   <main class="container admin-main">

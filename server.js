@@ -484,6 +484,7 @@ const publicFiles = new Map([
   ["/styles.css", "styles.css"],
   ["/admin.css", "admin.css"],
   ["/script.js", "script.js"],
+  ["/theme.js", "theme.js"],
   ["/admin.js", "admin.js"],
 ]);
 

@@ -3,60 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f3f1">
+  <link rel="icon" href="/assets/logo-icon-assets/website/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/logo-icon-assets/website/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/logo-icon-assets/website/apple-touch-icon.png">
+  <script src="theme.js"></script>
   <title>Product Catalogue & Sourcing Showcase | Kato Store</title>
   <meta name="description" content="Shop electronics and request a quote on WhatsApp.">
   <meta name="keywords" content="electronics, laptops, phones, audio, catalogue">
   <link rel="stylesheet" href="styles.css">
-  <style>
-    .shop-header-section {
-      padding: 3.5rem 0 2rem;
-      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-      border-bottom: 1px solid var(--border-color);
-    }
-    .catalog-controls {
-      display: flex;
-      gap: 1rem;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      margin-top: 1.5rem;
-    }
-    .catalog-search {
-      flex: 1;
-      max-width: 440px;
-      min-width: 0;
-      position: relative;
-    }
-    .catalog-selects {
-      align-items: center;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-    }
-    .catalog-select {
-      padding: 0.65rem 0.85rem;
-    }
-    @media (max-width: 640px) {
-      .catalog-controls {
-        align-items: stretch;
-        display: grid;
-        gap: 0.75rem;
-        grid-template-columns: minmax(0, 1fr);
-      }
-      .catalog-search {
-        max-width: none;
-        width: 100%;
-      }
-      .catalog-selects {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      .catalog-select {
-        min-width: 0;
-        width: 100%;
-      }
-    }
-  </style>
 </head>
 <body>
 
@@ -64,11 +19,10 @@
   <header class="site-header">
     <div class="container navbar">
       <a href="index.html" class="brand-logo">
-        <div class="logo-icon-box">
-          <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
-          </svg>
-        </div>
+        <span class="logo-icon-box" aria-hidden="true">
+          <img class="brand-mark-light" src="/assets/logo-icon-assets/light/logo.svg" alt="" width="38" height="38">
+          <img class="brand-mark-dark" src="/assets/logo-icon-assets/dark/logo.svg" alt="" width="38" height="38">
+        </span>
         Kato Store<span>.</span>
       </a>
 
@@ -88,7 +42,11 @@
           Request Product
         </a>
 
-        <button class="action-btn cart-toggle-btn" aria-label="Import Request List">
+<button type="button" class="theme-toggle" aria-label="Switch theme" title="Switch theme">
+          <span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark</span>
+        </button>
+
+                <button class="action-btn cart-toggle-btn" aria-label="Import Request List">
           <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
           </svg>
@@ -108,70 +66,25 @@
   <section class="shop-header-section">
     <div class="container">
       <div class="section-header" style="margin-bottom: 1.5rem;">
-        <span class="badge badge-amber" style="margin-bottom: 0.75rem;">The Collection</span>
-        <h1 class="page-header-title">Explore what’s here.</h1>
+        <h1 class="page-header-title">Browse products.</h1>
         <p class="section-subtitle">
           Browse the collection, filter by category, or tell us what you need. We’ll confirm current availability and pricing before you commit.
         </p>
       </div>
 
-      <!-- Category Filter Tabs (14 Categorized Channels) -->
-      <div class="filter-tabs" id="category-tabs">
-        <button class="tab-btn active" data-category="all">All Categories</button>
-        <button class="tab-btn" data-category="gaming-laptops">🎮 Gaming Laptops</button>
-        <button class="tab-btn" data-category="normal-laptops">💻 Normal Laptops</button>
-        <button class="tab-btn" data-category="desktops">🖥️ Desktops</button>
-        <button class="tab-btn" data-category="android-phones">📱 Android Phones</button>
-        <button class="tab-btn" data-category="smartphones">📱 Smartphones</button>
-        <button class="tab-btn" data-category="creative-tablets">📲 Creative Tablets</button>
-        <button class="tab-btn" data-category="tablets">📟 Tablets</button>
-        <button class="tab-btn" data-category="sound-systems">🔊 Sound Systems</button>
-        <button class="tab-btn" data-category="game-consoles">🕹️ Game Consoles</button>
-        <button class="tab-btn" data-category="appliances">🧊 Home Appliances</button>
-        <button class="tab-btn" data-category="photography">📷 Photography Gear</button>
-        <button class="tab-btn" data-category="accessories">🎧 Accessories</button>
-        <button class="tab-btn" data-category="heavy-machinery">⚙️ Heavy Machinery</button>
-        <button class="tab-btn" data-category="custom-imports">📦 Custom Imports</button>
+      <div class="catalog-toolbar" aria-label="Catalogue filters">
+        <label class="catalog-search-field" for="shop-search">
+          <span>Search</span>
+          <span class="search-input-wrap"><svg width="19" height="19" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg><input type="search" id="shop-search" placeholder="Product, category, or feature"></span>
+        </label>
+        <label class="catalog-field" for="shop-category"><span>Category</span><select id="shop-category">
+          <option value="all">All categories</option>
+          <option value="gaming-laptops">Gaming laptops</option><option value="normal-laptops">Everyday laptops</option><option value="desktops">Desktops</option><option value="android-phones">Android phones</option><option value="smartphones">Smartphones</option><option value="creative-tablets">Creative tablets</option><option value="tablets">Tablets</option><option value="sound-systems">Audio</option><option value="game-consoles">Game consoles</option><option value="appliances">Home appliances</option><option value="photography">Cameras</option><option value="accessories">Accessories</option><option value="heavy-machinery">Workshop equipment</option><option value="custom-imports">Custom requests</option>
+        </select></label>
+        <label class="catalog-field" for="shop-price-range"><span>Price</span><select id="shop-price-range"><option value="all">Any price</option><option value="under-1m">Under UGX 1M</option><option value="1m-5m">UGX 1M–5M</option><option value="5m-15m">UGX 5M–15M</option><option value="over-15m">Above UGX 15M / quote</option></select></label>
+        <label class="catalog-field" for="shop-sort"><span>Sort by</span><select id="shop-sort"><option value="featured">Featured</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="name">Name: A–Z</option></select></label>
       </div>
-
-      <!-- Search & Filters Bar -->
-      <div class="catalog-controls">
-        <!-- Live Search -->
-        <div class="catalog-search">
-          <input type="text" id="shop-search" class="form-input" placeholder="Search products or categories..." style="padding-left: 2.6rem;">
-          <svg width="18" height="18" fill="none" stroke="var(--text-secondary)" viewBox="0 0 24 24" style="position: absolute; left: 0.9rem; top: 50%; transform: translateY(-50%);">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-          </svg>
-        </div>
-
-        <!-- Secondary Controls -->
-        <div class="catalog-selects">
-          <select id="shop-price-range" class="form-input catalog-select">
-            <option value="all">Price: All UGX</option>
-            <option value="under-1m">Under UGX 1,000,000</option>
-            <option value="1m-5m">UGX 1M - UGX 5M</option>
-            <option value="5m-15m">UGX 5M - UGX 15M</option>
-            <option value="over-15m">Over UGX 15M (Machines &amp; Rigs)</option>
-          </select>
-
-          <select id="shop-sort" class="form-input catalog-select">
-            <option value="featured">Sort: Featured</option>
-            <option value="price-low">Price: Low to High</option>
-            <option value="price-high">Price: High to Low</option>
-            <option value="name">Name: A to Z</option>
-          </select>
-        </div>
-      </div>
-
-      <!-- Active Filters Status Bar -->
-      <div id="active-filters-bar" class="active-filters-bar" style="display: none;">
-        <span style="font-weight: 700; color: var(--text-main);" id="results-count">Showing 0 products</span>
-        <div id="active-chips" style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center;"></div>
-        <button class="reset-filters-btn" id="reset-filters-btn" onclick="resetAllShopFilters()" style="color: var(--accent-rose); font-weight: 700; background: none; font-size: 0.85rem; cursor: pointer; text-decoration: underline; margin-left: auto;">
-          Reset All Filters
-        </button>
-      </div>
-
+      <div class="catalog-results-line"><span id="results-count" role="status" aria-live="polite">Showing 0 products</span><button type="button" id="reset-filters-btn" class="reset-filters-btn" onclick="resetAllShopFilters()" hidden>Clear filters <span aria-hidden="true">↗</span></button></div>
     </div>
   </section>
 
@@ -185,9 +98,8 @@
   </section>
 
   <!-- Custom Sourcing CTA strip -->
-  <section class="section" style="background-color: #f1f5f9; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); padding: 3.5rem 0;">
+  <section class="section shop-custom-cta" style="background-color: #f1f5f9; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); padding: 3.5rem 0;">
     <div class="container" style="text-align: center; max-width: 800px;">
-      <span class="badge badge-amber" style="margin-bottom: 0.85rem;">Need something else?</span>
       <h2 class="section-title" style="font-size: 2.25rem;">Looking for a specific model or factory equipment?</h2>
       <p class="section-subtitle" style="margin-bottom: 1.75rem;">
         Tell us the model or specifications you have in mind. We’ll reply with available options and a quote.
@@ -229,213 +141,57 @@
   </div>
 
   <!-- Footer -->
-  <footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><a href="index.html" class="brand-logo">Kato Store<span>.</span></a><p>Explore technology and ask for a quote when you find something you like.</p></div><div class="footer-col"><h5>Explore</h5><a href="shop.html">Catalogue</a><a href="about.html">About</a><a href="contact.html">Contact</a></div><div class="footer-col"><h5>Get in touch</h5><a href="https://wa.me/256705207718" target="_blank" rel="noopener noreferrer">WhatsApp: 0705 207 718</a><a href="custom-import.html">Request a product</a></div></div><div class="footer-bottom"><p>© 2026 Kato Store · Created by Kato Isa Omoding</p></div></div></footer>
+  <footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><a href="index.html" class="brand-logo"><img class="footer-logo-mark" src="/assets/logo-icon-assets/dark/logo.svg" alt="" width="38" height="38">Kato Store<span>.</span></a><p>Explore technology and ask for a quote when you find something you like.</p></div><div class="footer-col"><h5>Explore</h5><a href="shop.html">Catalogue</a><a href="about.html">About</a><a href="contact.html">Contact</a></div><div class="footer-col"><h5>Get in touch</h5><a href="https://wa.me/256705207718" target="_blank" rel="noopener noreferrer">WhatsApp: 0705 207 718</a><a href="custom-import.html">Request a product</a></div></div><div class="footer-bottom"><p>© 2026 Kato Store · Created by Kato Isa Omoding</p></div></div></footer>
 
   <script src="script.js"></script>
   <script>
-    const filterState = {
-      category: 'all',
-      search: '',
-      price: 'all',
-      sort: 'featured'
-    };
+    const filterState = { category: 'all', search: '', price: 'all', sort: 'featured' };
 
     function applyShopFilters() {
       let filtered = [...PRODUCTS];
-
-      // 1. Category Filter
-      if (filterState.category !== 'all') {
-        const cat = filterState.category.toLowerCase();
-        filtered = filtered.filter(p => p.category.toLowerCase() === cat);
+      if (filterState.category !== 'all') filtered = filtered.filter(product => product.category === filterState.category);
+      if (filterState.search) {
+        const query = filterState.search.toLowerCase().trim();
+        filtered = filtered.filter(product => [product.name, product.brand, product.category, product.description, ...(product.specs || [])].join(' ').toLowerCase().includes(query));
       }
-
-      // 2. Keyword Search Filter
-      if (filterState.search.trim() !== '') {
-        const q = filterState.search.toLowerCase().trim();
-        filtered = filtered.filter(p =>
-          p.name.toLowerCase().includes(q) ||
-          p.brand.toLowerCase().includes(q) ||
-          p.category.toLowerCase().includes(q) ||
-          p.description.toLowerCase().includes(q) ||
-          (p.specs && p.specs.some(s => s.toLowerCase().includes(q)))
-        );
-      }
-
-      // 3. Price Range Filter (UGX)
-      if (filterState.price !== 'all') {
-        if (filterState.price === 'under-1m') {
-          filtered = filtered.filter(p => p.price > 0 && p.price < 1000000);
-        } else if (filterState.price === '1m-5m') {
-          filtered = filtered.filter(p => p.price >= 1000000 && p.price <= 5000000);
-        } else if (filterState.price === '5m-15m') {
-          filtered = filtered.filter(p => p.price > 5000000 && p.price <= 15000000);
-        } else if (filterState.price === 'over-15m') {
-          filtered = filtered.filter(p => p.price > 15000000 || p.price === 0);
-        }
-      }
-
-      // 4. Sorting Engine
-      if (filterState.sort === 'price-low') {
-        filtered.sort((a, b) => (a.price || 0) - (b.price || 0));
-      } else if (filterState.sort === 'price-high') {
-        filtered.sort((a, b) => (b.price || 0) - (a.price || 0));
-      } else if (filterState.sort === 'rating') {
-        filtered.sort((a, b) => b.rating - a.rating);
-      } else if (filterState.sort === 'name') {
-        filtered.sort((a, b) => a.name.localeCompare(b.name));
-      }
-
-      // 5. Render Filtered Cards
+      if (filterState.price === 'under-1m') filtered = filtered.filter(product => product.price > 0 && product.price < 1000000);
+      if (filterState.price === '1m-5m') filtered = filtered.filter(product => product.price >= 1000000 && product.price <= 5000000);
+      if (filterState.price === '5m-15m') filtered = filtered.filter(product => product.price > 5000000 && product.price <= 15000000);
+      if (filterState.price === 'over-15m') filtered = filtered.filter(product => product.price > 15000000 || product.price === 0);
+      if (filterState.sort === 'price-low') filtered.sort((a, b) => (a.price || Infinity) - (b.price || Infinity));
+      if (filterState.sort === 'price-high') filtered.sort((a, b) => b.price - a.price);
+      if (filterState.sort === 'name') filtered.sort((a, b) => a.name.localeCompare(b.name));
       renderProducts(filtered, 'shop-products-container');
-      updateFilterUI(filtered.length);
-    }
-
-    function updateFilterUI(count) {
-      const bar = document.getElementById('active-filters-bar');
-      const countEl = document.getElementById('results-count');
-      const chipsEl = document.getElementById('active-chips');
-
-      const isFiltered = filterState.category !== 'all' ||
-                         filterState.search !== '' ||
-                         filterState.price !== 'all' ||
-                         filterState.sort !== 'featured';
-
-      if (bar) {
-        bar.style.display = 'flex';
-        countEl.textContent = `Showing ${count} product${count === 1 ? '' : 's'}`;
-
-        let chipsHtml = '';
-        if (filterState.category !== 'all') {
-          chipsHtml += `
-            <span class="filter-chip">
-              Category: ${escapeHTML(filterState.category.replace('-', ' ').toUpperCase())}
-              <span class="filter-chip-remove" onclick="setCategoryFilter('all')">&times;</span>
-            </span>
-          `;
-        }
-        if (filterState.search !== '') {
-          chipsHtml += `
-            <span class="filter-chip">
-              Search: "${escapeHTML(filterState.search)}"
-              <span class="filter-chip-remove" onclick="clearSearchFilter()">&times;</span>
-            </span>
-          `;
-        }
-        if (filterState.price !== 'all') {
-          chipsHtml += `
-            <span class="filter-chip">
-              Price: ${escapeHTML(filterState.price.toUpperCase())}
-              <span class="filter-chip-remove" onclick="setPriceFilter('all')">&times;</span>
-            </span>
-          `;
-        }
-        chipsEl.innerHTML = chipsHtml;
-
-        const resetBtn = document.getElementById('reset-filters-btn');
-        if (resetBtn) resetBtn.style.display = isFiltered ? 'inline-block' : 'none';
-      }
-    }
-
-    function setCategoryFilter(cat) {
-      filterState.category = cat;
-      const tabBtns = document.querySelectorAll('#category-tabs .tab-btn');
-      tabBtns.forEach(btn => {
-        if (btn.dataset.category === cat) {
-          btn.classList.add('active');
-        } else {
-          btn.classList.remove('active');
-        }
-      });
-      applyShopFilters();
-    }
-
-    function clearSearchFilter() {
-      filterState.search = '';
-      const searchInput = document.getElementById('shop-search');
-      if (searchInput) searchInput.value = '';
-      applyShopFilters();
-    }
-
-    function setPriceFilter(val) {
-      filterState.price = val;
-      const priceSelect = document.getElementById('shop-price-range');
-      if (priceSelect) priceSelect.value = val;
-      applyShopFilters();
+      document.getElementById('results-count').textContent = `Showing ${filtered.length} of ${PRODUCTS.length} products`;
+      document.getElementById('reset-filters-btn').hidden = filterState.category === 'all' && !filterState.search && filterState.price === 'all' && filterState.sort === 'featured';
     }
 
     function resetAllShopFilters() {
-      filterState.category = 'all';
-      filterState.search = '';
-      filterState.price = 'all';
-      filterState.sort = 'featured';
-
-      const searchInput = document.getElementById('shop-search');
-      if (searchInput) searchInput.value = '';
-
-      const priceSelect = document.getElementById('shop-price-range');
-      if (priceSelect) priceSelect.value = 'all';
-
-      const sortSelect = document.getElementById('shop-sort');
-      if (sortSelect) sortSelect.value = 'featured';
-
-      setCategoryFilter('all');
+      Object.assign(filterState, { category: 'all', search: '', price: 'all', sort: 'featured' });
+      document.getElementById('shop-search').value = '';
+      document.getElementById('shop-category').value = 'all';
+      document.getElementById('shop-price-range').value = 'all';
+      document.getElementById('shop-sort').value = 'featured';
+      applyShopFilters();
     }
 
     document.addEventListener('DOMContentLoaded', async () => {
       await fetchProductsJSON();
-
-      const categoryTabs = document.getElementById('category-tabs');
-      const knownCategories = new Set(
-        [...categoryTabs.querySelectorAll('.tab-btn')].map(btn => btn.dataset.category)
-      );
+      const categorySelect = document.getElementById('shop-category');
+      const known = new Set([...categorySelect.options].map(option => option.value));
       [...new Set(PRODUCTS.map(product => product.category))].sort().forEach(category => {
-        if (knownCategories.has(category)) return;
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.className = 'tab-btn';
-        button.dataset.category = category;
-        button.textContent = category.split('-').map(part => part.charAt(0).toUpperCase() + part.slice(1)).join(' ');
-        categoryTabs.appendChild(button);
+        if (!known.has(category)) categorySelect.add(new Option(formatCategory(category), category));
       });
-
-      const tabBtns = document.querySelectorAll('#category-tabs .tab-btn');
-      tabBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-          setCategoryFilter(btn.dataset.category);
-        });
-      });
-
-      const searchInput = document.getElementById('shop-search');
-      if (searchInput) {
-        searchInput.addEventListener('input', (e) => {
-          filterState.search = e.target.value;
-          applyShopFilters();
-        });
+      document.getElementById('shop-search').addEventListener('input', event => { filterState.search = event.target.value.trim(); applyShopFilters(); });
+      categorySelect.addEventListener('change', event => { filterState.category = event.target.value; applyShopFilters(); });
+      document.getElementById('shop-price-range').addEventListener('change', event => { filterState.price = event.target.value; applyShopFilters(); });
+      document.getElementById('shop-sort').addEventListener('change', event => { filterState.sort = event.target.value; applyShopFilters(); });
+      const requestedCategory = new URLSearchParams(window.location.search).get('cat');
+      if (requestedCategory && [...categorySelect.options].some(option => option.value === requestedCategory)) {
+        categorySelect.value = requestedCategory;
+        filterState.category = requestedCategory;
       }
-
-      const priceSelect = document.getElementById('shop-price-range');
-      if (priceSelect) {
-        priceSelect.addEventListener('change', (e) => {
-          filterState.price = e.target.value;
-          applyShopFilters();
-        });
-      }
-
-      const sortSelect = document.getElementById('shop-sort');
-      if (sortSelect) {
-        sortSelect.addEventListener('change', (e) => {
-          filterState.sort = e.target.value;
-          applyShopFilters();
-        });
-      }
-
-      const urlParams = new URLSearchParams(window.location.search);
-      const catParam = urlParams.get('cat');
-      if (catParam) {
-        setCategoryFilter(catParam.toLowerCase());
-      } else {
-        applyShopFilters();
-      }
+      applyShopFilters();
     });
   </script>
 </body>

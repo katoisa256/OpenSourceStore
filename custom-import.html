@@ -3,6 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f3f1">
+  <link rel="icon" href="/assets/logo-icon-assets/website/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/logo-icon-assets/website/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/logo-icon-assets/website/apple-touch-icon.png">
+  <script src="theme.js"></script>
   <title>Request Custom Import & Sourcing | Kato Store</title>
   <meta name="description" content="Shop electronics and request a quote on WhatsApp.">
   <meta name="keywords" content="electronics, laptops, phones, audio, catalogue">
@@ -35,18 +40,19 @@
       gap: 1.25rem;
     }
     .info-sidebar-card {
-      background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
-      color: #ffffff;
-      border-radius: var(--radius-xl);
+      background: transparent;
+      color: #25211e;
+      border-radius: 0 20px 20px 0;
       padding: 2.5rem;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      box-shadow: var(--shadow-lg);
+      border: 1px solid #dcd5cf;
+      border-left: 3px solid #171717;
+      box-shadow: none;
     }
     .info-sidebar-title {
       font-size: 1.4rem;
       font-weight: 800;
       margin-bottom: 0.75rem;
-      color: #ffffff;
+      color: #25211e;
     }
     .sidebar-step-list {
       display: flex;
@@ -223,11 +229,10 @@
   <header class="site-header">
     <div class="container navbar">
       <a href="index.html" class="brand-logo">
-        <div class="logo-icon-box">
-          <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
-          </svg>
-        </div>
+        <span class="logo-icon-box" aria-hidden="true">
+          <img class="brand-mark-light" src="/assets/logo-icon-assets/light/logo.svg" alt="" width="38" height="38">
+          <img class="brand-mark-dark" src="/assets/logo-icon-assets/dark/logo.svg" alt="" width="38" height="38">
+        </span>
         Kato Store<span>.</span>
       </a>
 
@@ -240,7 +245,11 @@
       </nav>
 
       <div class="nav-actions">
-        <button class="action-btn cart-toggle-btn" aria-label="Import Request List">
+<button type="button" class="theme-toggle" aria-label="Switch theme" title="Switch theme">
+          <span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark</span>
+        </button>
+
+                <button class="action-btn cart-toggle-btn" aria-label="Import Request List">
           <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
           </svg>
@@ -259,7 +268,6 @@
   <!-- Page Header -->
   <section class="page-header-section">
     <div class="container">
-      <span class="badge badge-amber" style="margin-bottom: 0.75rem;">Can't Find It? We Can Source It</span>
       <h1 class="page-header-title">Request a Custom Import</h1>
       <p class="section-subtitle">
         Tell us what you are looking for. Add a model, specifications, quantity, and budget to help us prepare a quote.
@@ -356,7 +364,7 @@
           </form>
         </div>
 
-        <div class="info-sidebar-card"><span class="badge badge-amber">Personal sourcing</span><h3 class="info-sidebar-title">Tell us what you need.</h3><p>Your details will be placed in a WhatsApp message so you can review and send it to us.</p><p>For a quick question, message <a href="https://wa.me/256705207718" target="_blank" rel="noopener noreferrer">0705 207 718 ↗</a>.</p></div>
+        <div class="info-sidebar-card"><h3 class="info-sidebar-title">What happens next</h3><p>Your details will be placed in a WhatsApp message so you can review and send it to us.</p><p>For a quick question, message <a href="https://wa.me/256705207718" target="_blank" rel="noopener noreferrer">0705 207 718 ↗</a>.</p></div>
 
       </div>
     </div>
@@ -385,7 +393,7 @@
   </div>
 
   <!-- Footer -->
-  <footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><a href="index.html" class="brand-logo">Kato Store<span>.</span></a><p>Explore technology and ask for a quote when you find something you like.</p></div><div class="footer-col"><h5>Explore</h5><a href="shop.html">Catalogue</a><a href="about.html">About</a><a href="contact.html">Contact</a></div><div class="footer-col"><h5>Get in touch</h5><a href="https://wa.me/256705207718" target="_blank" rel="noopener noreferrer">WhatsApp: 0705 207 718</a><a href="custom-import.html">Request a product</a></div></div><div class="footer-bottom"><p>© 2026 Kato Store · Created by Kato Isa Omoding</p></div></div></footer>
+  <footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><a href="index.html" class="brand-logo"><img class="footer-logo-mark" src="/assets/logo-icon-assets/dark/logo.svg" alt="" width="38" height="38">Kato Store<span>.</span></a><p>Explore technology and ask for a quote when you find something you like.</p></div><div class="footer-col"><h5>Explore</h5><a href="shop.html">Catalogue</a><a href="about.html">About</a><a href="contact.html">Contact</a></div><div class="footer-col"><h5>Get in touch</h5><a href="https://wa.me/256705207718" target="_blank" rel="noopener noreferrer">WhatsApp: 0705 207 718</a><a href="custom-import.html">Request a product</a></div></div><div class="footer-bottom"><p>© 2026 Kato Store · Created by Kato Isa Omoding</p></div></div></footer>
 
   <script src="script.js"></script>
   <script>

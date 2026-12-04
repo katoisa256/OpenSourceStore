@@ -3,6 +3,13 @@
   min-height: 100vh;
 }
 
+.admin-header-actions { display: flex; align-items: center; gap: 1rem; }
+.admin-brand-mark { background: transparent; border-radius: 0; flex: none; }
+html .admin-brand-mark { background: transparent; }
+.admin-brand-mark .brand-mark-dark { display: none; }
+html[data-theme="dark"] .admin-brand-mark .brand-mark-light { display: none; }
+html[data-theme="dark"] .admin-brand-mark .brand-mark-dark { display: block; }
+
 .admin-header {
   align-items: center;
   background: #ffffff;
@@ -12,6 +19,17 @@
   min-height: 76px;
   padding: 0.8rem max(1.25rem, calc((100vw - 1280px) / 2));
 }
+
+html[data-theme="dark"] .admin-page { background: var(--bg-main); }
+html[data-theme="dark"] .admin-header, html[data-theme="dark"] .admin-login-panel, html[data-theme="dark"] .admin-card { background: var(--bg-surface); border-color: var(--border-color); }
+html[data-theme="dark"] .admin-form input, html[data-theme="dark"] .admin-form select, html[data-theme="dark"] .admin-form textarea, html[data-theme="dark"] .admin-product-form input, html[data-theme="dark"] .admin-product-form select, html[data-theme="dark"] .admin-product-form textarea, html[data-theme="dark"] .admin-search-label .form-input { background: var(--bg-main); color: var(--text-main); border-color: var(--border-color); }
+html[data-theme="dark"] .admin-table th, html[data-theme="dark"] .admin-image-section, html[data-theme="dark"] .admin-image-placeholder, html[data-theme="dark"] .admin-image-preview-item, html[data-theme="dark"] .admin-row-button, html[data-theme="dark"] .admin-icon-button { background: #223047; color: var(--text-main); border-color: var(--border-color); }
+html[data-theme="dark"] .admin-table td, html[data-theme="dark"] .admin-table td:last-child { border-color: var(--border-color); }
+html[data-theme="dark"] .admin-table tbody tr:hover { background: #223047; }
+html[data-theme="dark"] .admin-product-image { background: #223047; }
+html[data-theme="dark"] .admin-message-error { background: #492d39; color: #ffd4df; border-color: #714254; }
+html[data-theme="dark"] .admin-message-success { background: #1d403e; color: #bff1dc; border-color: #36705d; }
+@media (max-width: 600px) { .admin-header-actions { gap: .5rem; } }
 
 .admin-brand {
   align-items: center;

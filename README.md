@@ -9,6 +9,8 @@ The included listings and prices are illustrative. Confirm availability, specifi
 ## Features
 
 - Responsive home page and catalogue with category navigation, search, price filters, and sorting
+- Light and dark themes with a switch on every page; the choice is saved in the browser and defaults to the device setting
+- Kato Isa logo assets in the navigation and favicon set for browsers and home screens
 - Product detail pages with image galleries, specifications, and related products
 - Request list saved in each visitor's browser
 - WhatsApp enquiries for a product, a request list, or a custom sourcing form
@@ -24,11 +26,12 @@ The public interface uses HTML, CSS, and vanilla JavaScript. Node.js and Express
 | --- | --- |
 | `index.html`, `shop.html`, `product-detail.html` | Home, catalogue, and product pages |
 | `cart.html`, `custom-import.html`, `contact.html`, `about.html` | Request and information pages |
-| `script.js`, `styles.css` | Shared interface and styling |
+| `script.js`, `theme.js`, `styles.css` | Shared interface, theme selection, and styling |
 | `admin.html`, `admin.js`, `admin.css` | Catalogue dashboard |
 | `server.js` | Server, API, authentication, and uploads |
 | `server-data/products.json` | Starter catalogue |
 | `assets/images/generated/` | Generated product and hero images |
+| `assets/logo-icon-assets/` | Light and dark logo marks plus favicon and touch icons |
 
 ## Run locally
 

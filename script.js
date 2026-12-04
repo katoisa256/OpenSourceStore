@@ -330,8 +330,8 @@ function renderProducts(productList, targetElementId = "products-container") {
     container.innerHTML = '<div class="empty-search-box"><h3>No matching products</h3><p>Try another search or ask us to find an item.</p><a class="btn btn-primary" href="custom-import.html">Request a product</a></div>';
     return;
   }
-  container.innerHTML = items.map((product) => `
-    <article class="product-card" data-category="${escapeHTML(product.category)}">
+  container.innerHTML = items.map((product, index) => `
+    <article class="product-card" data-category="${escapeHTML(product.category)}" style="animation-delay:${Math.min(index * 35, 280)}ms">
       <a class="product-thumb" href="product-detail.html?id=${Number(product.id)}">
         <img src="${escapeHTML(product.image)}" alt="${escapeHTML(product.name)}" loading="lazy" onerror="this.src='/assets/images/box.svg'">
       </a>
