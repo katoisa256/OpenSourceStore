@@ -5,9 +5,19 @@ const express = require("express");
 const multer = require("multer");
 
 const ROOT = __dirname;
+const PUBLIC_ROOT = path.join(ROOT, "public");
 const CATALOG_PATH = path.join(ROOT, "server-data", "products.json");
 const BACKUP_PATH = `${CATALOG_PATH}.bak`;
 const UPLOAD_DIR = path.join(ROOT, "server-data", "uploads");
+const readOnlyCatalog = process.env.CATALOG_MODE === "git" || process.env.VERCEL === "1";
+const gitProducts = readOnlyCatalog ? require("./server-data/products.json") : null;
+if (readOnlyCatalog) {
+  if (!Array.isArray(gitProducts)) throw new Error("The Git-managed catalogue must contain a JSON array.");
+  if (gitProducts.some((product) => [product?.image, ...(Array.isArray(product?.images) ? product.images : [])]
+    .some((image) => typeof image === "string" && image.startsWith("/uploads/")))) {
+    throw new Error("Git-managed products cannot use /uploads/ images. Use HTTPS or /assets/images/ URLs.");
+  }
+}
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = process.env.HOST || (process.env.NODE_ENV === "production" ? "0.0.0.0" : "127.0.0.1");
 const ADMIN_USERNAME = (process.env.ADMIN_USERNAME || "").trim();
@@ -27,15 +37,15 @@ const IMAGE_EXTENSIONS = {
 const loginAttempts = new Map();
 let catalogMutationQueue = Promise.resolve();
 
-if (!ADMIN_USERNAME || ADMIN_USERNAME.length > 80) {
+if (!readOnlyCatalog && (!ADMIN_USERNAME || ADMIN_USERNAME.length > 80)) {
   throw new Error("Set ADMIN_USERNAME in .env before starting the server.");
 }
 
-if (ADMIN_PASSWORD.length < 12) {
+if (!readOnlyCatalog && ADMIN_PASSWORD.length < 12) {
   throw new Error("Set ADMIN_PASSWORD to a unique password with at least 12 characters.");
 }
 
-if (Buffer.byteLength(SESSION_SECRET, "utf8") < 32) {
+if (!readOnlyCatalog && Buffer.byteLength(SESSION_SECRET, "utf8") < 32) {
   throw new Error("Set SESSION_SECRET to a random value with at least 32 characters.");
 }
 
@@ -150,6 +160,13 @@ function requireAuth(req, res, next) {
   const username = getSessionUser(req);
   if (!username) return res.status(401).json({ error: "Please sign in to manage products." });
   req.adminUsername = username;
+  next();
+}
+
+function requireWritableCatalog(req, res, next) {
+  if (readOnlyCatalog) {
+    return res.status(405).json({ error: "This catalogue is managed through Git. Edit server-data/products.json and redeploy." });
+  }
   next();
 }
 
@@ -329,6 +346,7 @@ function validateProduct(input, uploadedImageCount = 0) {
 }
 
 async function readProducts() {
+  if (readOnlyCatalog) return gitProducts;
   const content = await fs.readFile(CATALOG_PATH, "utf8");
   const products = JSON.parse(content);
   if (!Array.isArray(products)) throw new Error("The product catalogue file must contain a JSON array.");
@@ -376,12 +394,17 @@ app.get("/api/products", async (req, res, next) => {
   }
 });
 
+app.get("/api/catalog-mode", (req, res) => {
+  res.json({ mode: readOnlyCatalog ? "git" : "dashboard", writable: !readOnlyCatalog });
+});
+
 app.get("/api/auth/session", (req, res) => {
+  if (readOnlyCatalog) return res.json({ authenticated: false, username: null });
   const username = getSessionUser(req);
   res.json({ authenticated: Boolean(username), username: username || null });
 });
 
-app.post("/api/auth/login", requireSameOrigin, loginRateLimit, (req, res) => {
+app.post("/api/auth/login", requireWritableCatalog, requireSameOrigin, loginRateLimit, (req, res) => {
   const username = typeof req.body.username === "string" ? req.body.username.trim() : "";
   const password = typeof req.body.password === "string" ? req.body.password : "";
   if (!safeEqual(username, ADMIN_USERNAME) || !safeEqual(password, ADMIN_PASSWORD)) {
@@ -394,13 +417,14 @@ app.post("/api/auth/login", requireSameOrigin, loginRateLimit, (req, res) => {
   res.json({ authenticated: true, username: ADMIN_USERNAME });
 });
 
-app.post("/api/auth/logout", requireSameOrigin, (req, res) => {
+app.post("/api/auth/logout", requireWritableCatalog, requireSameOrigin, (req, res) => {
   clearSessionCookie(req, res);
   res.json({ authenticated: false });
 });
 
 app.post(
   "/api/admin/products",
+  requireWritableCatalog,
   requireSameOrigin,
   requireAuth,
   productImageUpload.array("galleryFiles", MAX_PRODUCT_IMAGES),
@@ -426,6 +450,7 @@ app.post(
 
 app.put(
   "/api/admin/products/:id",
+  requireWritableCatalog,
   requireSameOrigin,
   requireAuth,
   productImageUpload.array("galleryFiles", MAX_PRODUCT_IMAGES),
@@ -454,7 +479,7 @@ app.put(
   },
 );
 
-app.delete("/api/admin/products/:id", requireSameOrigin, requireAuth, async (req, res, next) => {
+app.delete("/api/admin/products/:id", requireWritableCatalog, requireSameOrigin, requireAuth, async (req, res, next) => {
   try {
     const id = Number(req.params.id);
     if (!Number.isSafeInteger(id) || id <= 0) throw createHttpError(400, "Product ID is invalid.");
@@ -484,6 +509,7 @@ const publicFiles = new Map([
   ["/styles.css", "styles.css"],
   ["/admin.css", "admin.css"],
   ["/script.js", "script.js"],
+  ["/store-config.js", "store-config.js"],
   ["/theme.js", "theme.js"],
   ["/admin.js", "admin.js"],
 ]);
@@ -491,12 +517,13 @@ const publicFiles = new Map([
 app.get([...publicFiles.keys()], (req, res, next) => {
   const file = publicFiles.get(req.path);
   if (!file) return next();
-  res.sendFile(path.join(ROOT, file));
+  res.sendFile(path.join(PUBLIC_ROOT, file));
 });
 
-app.use("/assets", express.static(path.join(ROOT, "assets"), { dotfiles: "deny", fallthrough: false }));
+app.use("/assets", express.static(path.join(PUBLIC_ROOT, "assets"), { dotfiles: "deny", fallthrough: false }));
 
 app.get("/uploads/:filename", (req, res, next) => {
+  if (readOnlyCatalog) return res.status(404).type("text").send("Image not found.");
   if (!/^[0-9a-f-]{36}\.(?:jpg|png|webp)$/.test(req.params.filename)) {
     return res.status(404).type("text").send("Image not found.");
   }
@@ -532,22 +559,28 @@ app.use((error, req, res, next) => {
 });
 
 async function startServer() {
-  await fs.mkdir(path.dirname(CATALOG_PATH), { recursive: true });
-  await fs.mkdir(UPLOAD_DIR, { recursive: true });
-  try {
-    await fs.access(CATALOG_PATH);
-  } catch (error) {
-    if (error.code !== "ENOENT") throw error;
-    await fs.writeFile(CATALOG_PATH, "[]\n", "utf8");
+  if (!readOnlyCatalog) {
+    await fs.mkdir(path.dirname(CATALOG_PATH), { recursive: true });
+    await fs.mkdir(UPLOAD_DIR, { recursive: true });
+    try {
+      await fs.access(CATALOG_PATH);
+    } catch (error) {
+      if (error.code !== "ENOENT") throw error;
+      await fs.writeFile(CATALOG_PATH, "[]\n", "utf8");
+    }
   }
 
   app.listen(PORT, HOST, () => {
     console.log(`Kato Store server listening on http://localhost:${PORT}`);
-    console.log(`Product dashboard: http://localhost:${PORT}/admin.html`);
+    console.log(`Catalogue mode: ${readOnlyCatalog ? "Git-managed" : "dashboard"}`);
   });
 }
 
-startServer().catch((error) => {
-  console.error("Could not start the Kato Store server:", error);
-  process.exitCode = 1;
-});
+if (require.main === module) {
+  startServer().catch((error) => {
+    console.error("Could not start the Kato Store server:", error);
+    process.exitCode = 1;
+  });
+}
+
+module.exports = app;

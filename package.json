@@ -5,8 +5,9 @@
   "description": "Kato Store electronics catalogue and product management server",
   "main": "server.js",
   "scripts": {
-    "start": "node --env-file-if-exists=.env server.js",
-    "start:dev": "node --watch --env-file-if-exists=.env server.js"
+    "start": "node --env-file=.env server.js",
+    "start:dev": "node --watch --env-file=.env server.js",
+    "test": "node --test"
   },
   "engines": {
     "node": ">=20.6"

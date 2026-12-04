@@ -7,6 +7,7 @@
   <link rel="icon" href="/assets/logo-icon-assets/website/favicon.ico" sizes="any">
   <link rel="icon" href="/assets/logo-icon-assets/website/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/logo-icon-assets/website/apple-touch-icon.png">
+  <script src="store-config.js"></script>
   <script src="theme.js"></script>
   <title>Contact | Kato Store</title>
   <meta name="description" content="Shop electronics and request a quote on WhatsApp.">
@@ -147,7 +148,7 @@
         </button>
       </div>
     </div>
-  </header><section class="page-header-section"><div class="container"><span class="eyebrow">Get in touch</span><h1 class="page-header-title">Let's talk products.</h1><p class="section-subtitle">Ask about availability, pricing, or an item you have in mind.</p></div></section><section class="section"><div class="container contact-grid-new"><div class="contact-card"><h2>WhatsApp us</h2><p>For the quickest response, message us directly.</p><a class="btn btn-primary" href="https://wa.me/256705207718" target="_blank" rel="noopener noreferrer">Chat on WhatsApp: 0705 207 718 ↗</a></div><div class="contact-card"><h2>Prepare an enquiry</h2><p>Share a few details and WhatsApp will open with your message ready to send.</p><form id="contact-inquiry-form" onsubmit="handleInquirySubmit(event)"><div class="form-group"><label class="form-label" for="inquiry-name">Your name</label><input class="form-input" id="inquiry-name" required></div><div class="form-group"><label class="form-label" for="inquiry-message">What are you looking for?</label><textarea class="form-textarea" id="inquiry-message" required></textarea></div><button class="btn btn-primary" type="submit">Continue to WhatsApp ↗</button></form></div></div></section>
+  </header><section class="page-header-section"><div class="container"><span class="eyebrow">Get in touch</span><h1 class="page-header-title">Let's talk products.</h1><p class="section-subtitle">Ask about availability, pricing, or an item you have in mind.</p></div></section><section class="section"><div class="container contact-grid-new"><div class="contact-card"><h2>WhatsApp us</h2><p>For the quickest response, message us directly.</p><a class="btn btn-primary" href="#" data-whatsapp-link target="_blank" rel="noopener noreferrer">Chat on WhatsApp: 0705 207 718 ↗</a></div><div class="contact-card"><h2>Prepare an enquiry</h2><p>Share a few details and WhatsApp will open with your message ready to send.</p><form id="contact-inquiry-form" onsubmit="handleInquirySubmit(event)"><div class="form-group"><label class="form-label" for="inquiry-name">Your name</label><input class="form-input" id="inquiry-name" required></div><div class="form-group"><label class="form-label" for="inquiry-message">What are you looking for?</label><textarea class="form-textarea" id="inquiry-message" required></textarea></div><button class="btn btn-primary" type="submit">Continue to WhatsApp ↗</button></form></div></div></section>
   <!-- Slide-Over Quote / Import Request Drawer -->
   <div class="cart-drawer-overlay" id="cart-drawer-overlay">
     <div class="cart-drawer">
@@ -174,7 +175,7 @@
   </div>
 
   <!-- Footer -->
-  <footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><a href="index.html" class="brand-logo"><img class="footer-logo-mark" src="/assets/logo-icon-assets/dark/logo.svg" alt="" width="38" height="38">Kato Store<span>.</span></a><p>Explore technology and ask for a quote when you find something you like.</p></div><div class="footer-col"><h5>Explore</h5><a href="shop.html">Catalogue</a><a href="about.html">About</a><a href="contact.html">Contact</a></div><div class="footer-col"><h5>Get in touch</h5><a href="https://wa.me/256705207718" target="_blank" rel="noopener noreferrer">WhatsApp: 0705 207 718</a><a href="custom-import.html">Request a product</a></div></div><div class="footer-bottom"><p>© 2026 Kato Store · Created by Kato Isa Omoding</p></div></div></footer>
+  <footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><a href="index.html" class="brand-logo"><img class="footer-logo-mark" src="/assets/logo-icon-assets/dark/logo.svg" alt="" width="38" height="38">Kato Store<span>.</span></a><p>Explore technology and ask for a quote when you find something you like.</p></div><div class="footer-col"><h5>Explore</h5><a href="shop.html">Catalogue</a><a href="about.html">About</a><a href="contact.html">Contact</a></div><div class="footer-col"><h5>Get in touch</h5><a href="#" data-whatsapp-link target="_blank" rel="noopener noreferrer">WhatsApp: 0705 207 718</a><a href="custom-import.html">Request a product</a></div></div><div class="footer-bottom"><p>© 2026 Kato Store · Created by Kato Isa Omoding</p></div></div></footer>
 
   <script src="script.js"></script>
   <script>function handleInquirySubmit(event) { event.preventDefault(); const name = document.getElementById('inquiry-name').value.trim(); const message = document.getElementById('inquiry-message').value.trim(); sendWhatsAppRequest(`Hello, my name is ${name}. ${message}`); }</script>

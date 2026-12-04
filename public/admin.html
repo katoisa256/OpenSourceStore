@@ -8,6 +8,7 @@
   <link rel="icon" href="/assets/logo-icon-assets/website/favicon.ico" sizes="any">
   <link rel="icon" href="/assets/logo-icon-assets/website/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/logo-icon-assets/website/apple-touch-icon.png">
+  <script src="store-config.js"></script>
   <script src="theme.js"></script>
   <title>Catalogue Admin | Kato Store</title>
   <link rel="stylesheet" href="styles.css">
@@ -28,6 +29,13 @@
   </header>
 
   <main class="container admin-main">
+    <section id="git-panel" class="admin-login-panel" hidden>
+      <span class="badge badge-blue">Git-managed catalogue</span>
+      <h1>Manage products in your repository</h1>
+      <p class="admin-intro">This deployment publishes the product list from <code>server-data/products.json</code>. Edit that file in Git and redeploy to show your changes. Uploads and live product edits are unavailable in this mode.</p>
+      <p class="admin-intro">Use direct HTTPS image links in product entries, or commit images under <code>public/assets/images/</code> and reference them with <code>/assets/images/...</code>.</p>
+      <a class="btn btn-primary" href="index.html">View catalogue ↗</a>
+    </section>
     <section id="login-panel" class="admin-login-panel" aria-labelledby="login-title" hidden>
       <span class="badge badge-blue">Protected access</span>
       <h1 id="login-title">Sign in to manage products</h1>

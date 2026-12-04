@@ -7,6 +7,7 @@
   <link rel="icon" href="/assets/logo-icon-assets/website/favicon.ico" sizes="any">
   <link rel="icon" href="/assets/logo-icon-assets/website/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/logo-icon-assets/website/apple-touch-icon.png">
+  <script src="store-config.js"></script>
   <script src="theme.js"></script>
   <title>Product Catalogue & Sourcing Showcase | Kato Store</title>
   <meta name="description" content="Shop electronics and request a quote on WhatsApp.">
@@ -81,7 +82,7 @@
           <option value="all">All categories</option>
           <option value="gaming-laptops">Gaming laptops</option><option value="normal-laptops">Everyday laptops</option><option value="desktops">Desktops</option><option value="android-phones">Android phones</option><option value="smartphones">Smartphones</option><option value="creative-tablets">Creative tablets</option><option value="tablets">Tablets</option><option value="sound-systems">Audio</option><option value="game-consoles">Game consoles</option><option value="appliances">Home appliances</option><option value="photography">Cameras</option><option value="accessories">Accessories</option><option value="heavy-machinery">Workshop equipment</option><option value="custom-imports">Custom requests</option>
         </select></label>
-        <label class="catalog-field" for="shop-price-range"><span>Price</span><select id="shop-price-range"><option value="all">Any price</option><option value="under-1m">Under UGX 1M</option><option value="1m-5m">UGX 1M–5M</option><option value="5m-15m">UGX 5M–15M</option><option value="over-15m">Above UGX 15M / quote</option></select></label>
+        <label class="catalog-field" for="shop-price-range"><span>Price</span><select id="shop-price-range"><option value="all">Any price</option><option value="low">Lower range</option><option value="mid">Middle range</option><option value="high">Higher range</option><option value="above">Above / quote</option></select></label>
         <label class="catalog-field" for="shop-sort"><span>Sort by</span><select id="shop-sort"><option value="featured">Featured</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="name">Name: A–Z</option></select></label>
       </div>
       <div class="catalog-results-line"><span id="results-count" role="status" aria-live="polite">Showing 0 products</span><button type="button" id="reset-filters-btn" class="reset-filters-btn" onclick="resetAllShopFilters()" hidden>Clear filters <span aria-hidden="true">↗</span></button></div>
@@ -108,7 +109,7 @@
         <a href="custom-import.html" class="btn btn-primary">
           Submit Custom Import Request &rarr;
         </a>
-        <a href="https://wa.me/256705207718" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+        <a href="#" data-whatsapp-link target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
           Chat on WhatsApp 💬
         </a>
       </div>
@@ -141,11 +142,13 @@
   </div>
 
   <!-- Footer -->
-  <footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><a href="index.html" class="brand-logo"><img class="footer-logo-mark" src="/assets/logo-icon-assets/dark/logo.svg" alt="" width="38" height="38">Kato Store<span>.</span></a><p>Explore technology and ask for a quote when you find something you like.</p></div><div class="footer-col"><h5>Explore</h5><a href="shop.html">Catalogue</a><a href="about.html">About</a><a href="contact.html">Contact</a></div><div class="footer-col"><h5>Get in touch</h5><a href="https://wa.me/256705207718" target="_blank" rel="noopener noreferrer">WhatsApp: 0705 207 718</a><a href="custom-import.html">Request a product</a></div></div><div class="footer-bottom"><p>© 2026 Kato Store · Created by Kato Isa Omoding</p></div></div></footer>
+  <footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><a href="index.html" class="brand-logo"><img class="footer-logo-mark" src="/assets/logo-icon-assets/dark/logo.svg" alt="" width="38" height="38">Kato Store<span>.</span></a><p>Explore technology and ask for a quote when you find something you like.</p></div><div class="footer-col"><h5>Explore</h5><a href="shop.html">Catalogue</a><a href="about.html">About</a><a href="contact.html">Contact</a></div><div class="footer-col"><h5>Get in touch</h5><a href="#" data-whatsapp-link target="_blank" rel="noopener noreferrer">WhatsApp: 0705 207 718</a><a href="custom-import.html">Request a product</a></div></div><div class="footer-bottom"><p>© 2026 Kato Store · Created by Kato Isa Omoding</p></div></div></footer>
 
   <script src="script.js"></script>
   <script>
     const filterState = { category: 'all', search: '', price: 'all', sort: 'featured' };
+    const [lowPrice, midPrice, highPrice] = window.STORE_CONFIG.priceBands;
+    const shortPrice = amount => `${window.STORE_CONFIG.currency} ${new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 }).format(amount)}`;
 
     function applyShopFilters() {
       let filtered = [...PRODUCTS];
@@ -154,10 +157,10 @@
         const query = filterState.search.toLowerCase().trim();
         filtered = filtered.filter(product => [product.name, product.brand, product.category, product.description, ...(product.specs || [])].join(' ').toLowerCase().includes(query));
       }
-      if (filterState.price === 'under-1m') filtered = filtered.filter(product => product.price > 0 && product.price < 1000000);
-      if (filterState.price === '1m-5m') filtered = filtered.filter(product => product.price >= 1000000 && product.price <= 5000000);
-      if (filterState.price === '5m-15m') filtered = filtered.filter(product => product.price > 5000000 && product.price <= 15000000);
-      if (filterState.price === 'over-15m') filtered = filtered.filter(product => product.price > 15000000 || product.price === 0);
+      if (filterState.price === 'low') filtered = filtered.filter(product => product.price > 0 && product.price < lowPrice);
+      if (filterState.price === 'mid') filtered = filtered.filter(product => product.price >= lowPrice && product.price <= midPrice);
+      if (filterState.price === 'high') filtered = filtered.filter(product => product.price > midPrice && product.price <= highPrice);
+      if (filterState.price === 'above') filtered = filtered.filter(product => product.price > highPrice || product.price === 0);
       if (filterState.sort === 'price-low') filtered.sort((a, b) => (a.price || Infinity) - (b.price || Infinity));
       if (filterState.sort === 'price-high') filtered.sort((a, b) => b.price - a.price);
       if (filterState.sort === 'name') filtered.sort((a, b) => a.name.localeCompare(b.name));
@@ -176,6 +179,11 @@
     }
 
     document.addEventListener('DOMContentLoaded', async () => {
+      const priceOptions = document.getElementById('shop-price-range').options;
+      priceOptions[1].textContent = `Under ${shortPrice(lowPrice)}`;
+      priceOptions[2].textContent = `${shortPrice(lowPrice)}–${shortPrice(midPrice)}`;
+      priceOptions[3].textContent = `${shortPrice(midPrice)}–${shortPrice(highPrice)}`;
+      priceOptions[4].textContent = `Above ${shortPrice(highPrice)} / quote`;
       await fetchProductsJSON();
       const categorySelect = document.getElementById('shop-category');
       const known = new Set([...categorySelect.options].map(option => option.value));

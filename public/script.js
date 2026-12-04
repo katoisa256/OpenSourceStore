@@ -1,14 +1,17 @@
-/** Kato Store catalogue and enquiry flow. */
-const STORE_NAME = "Kato Store";
-const WHATSAPP_NUMBER = "256705207718";
+/** Catalogue and enquiry flow. Store details come from store-config.js. */
+const STORE_NAME = window.STORE_CONFIG.name;
+const WHATSAPP_NUMBER = window.STORE_CONFIG.whatsappNumber;
+const STORE_CURRENCY = window.STORE_CONFIG.currency;
+function whatsappUrl(message = "") {
+  return `https://wa.me/${WHATSAPP_NUMBER}${message ? `?text=${encodeURIComponent(message)}` : ""}`;
+}
 function formatCategory(category) {
   const names = { smartphones: "Smartphones", "creative-tablets": "Creative Tablets", "game-consoles": "Game Consoles" };
   return names[category] || String(category).replaceAll("-", " ");
 }
 
 function sendWhatsAppRequest(message) {
-  const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-  window.open(url, "_blank", "noopener,noreferrer");
+  window.open(whatsappUrl(message), "_blank", "noopener,noreferrer");
 }
 
 // Global Products Array
@@ -46,11 +49,11 @@ function shuffleArray(arr) {
   return copy;
 }
 
-// Format Currency in UGX
+// Format catalogue currency.
 function formatUGX(amount) {
   const value = Number(amount) || 0;
   if (value === 0) return "Price on Request / Quote";
-  return `UGX ${Math.round(value).toLocaleString("en-US")}`;
+  return `${STORE_CURRENCY} ${Math.round(value).toLocaleString("en-US")}`;
 }
 
 // Compact Card Price Formatter
@@ -61,12 +64,12 @@ function formatUGXCard(amount) {
   }
   if (valNum >= 1000000) {
     const val = (valNum / 1000000).toFixed(valNum % 1000000 === 0 ? 0 : 1);
-    return `<span class="price-currency">UGX</span> <span class="price-val">${val}</span><span class="price-unit">M</span>`;
+    return `<span class="price-currency">${escapeHTML(STORE_CURRENCY)}</span> <span class="price-val">${val}</span><span class="price-unit">M</span>`;
   } else if (valNum >= 1000) {
     const val = (valNum / 1000).toFixed(valNum % 1000 === 0 ? 0 : 1);
-    return `<span class="price-currency">UGX</span> <span class="price-val">${val}</span><span class="price-unit">K</span>`;
+    return `<span class="price-currency">${escapeHTML(STORE_CURRENCY)}</span> <span class="price-val">${val}</span><span class="price-unit">K</span>`;
   }
-  return `<span class="price-currency">UGX</span> <span class="price-val">${Math.round(valNum)}</span>`;
+  return `<span class="price-currency">${escapeHTML(STORE_CURRENCY)}</span> <span class="price-val">${Math.round(valNum)}</span>`;
 }
 
 // ==========================================
@@ -225,8 +228,9 @@ function requestProductViaWhatsApp(productId, customNote = "") {
   const product = PRODUCTS.find((item) => item.id === Number(productId));
   if (!product) return;
   const lines = [
-    `Hello Kato Store, I would like a quote for ${product.name}.`,
+    `Hello ${STORE_NAME}, I would like a quote for ${product.name}.`,
     `Category: ${product.category.replaceAll("-", " ")}`,
+    `Product link: ${new URL(`product-detail.html?id=${Number(product.id)}`, window.location.href).href}`,
     `Listed price: ${formatUGX(product.price)}`,
     `Specifications: ${(product.specs || []).join(", ")}`,
   ];
@@ -237,8 +241,11 @@ function requestProductViaWhatsApp(productId, customNote = "") {
 
 function checkoutViaWhatsApp(discountAmount = 0, promoCodeApplied = "") {
   if (!cart.items.length) return showToast("Your request list is empty.");
-  const lines = ["Hello Kato Store, I would like a quote for these items:"];
-  cart.items.forEach((item, index) => lines.push(`${index + 1}. ${item.name} × ${item.quantity} — ${formatUGX(item.price)}`));
+  const lines = [`Hello ${STORE_NAME}, I would like a quote for these items:`];
+  cart.items.forEach((item, index) => {
+    lines.push(`${index + 1}. ${item.name} × ${item.quantity} — ${formatUGX(item.price)}`);
+    lines.push(new URL(`product-detail.html?id=${Number(item.id)}`, window.location.href).href);
+  });
   if (discountAmount && promoCodeApplied) lines.push(`Promotion: ${promoCodeApplied}`);
   lines.push("Please confirm availability and final pricing.");
   sendWhatsAppRequest(lines.join("\n"));
@@ -246,7 +253,7 @@ function checkoutViaWhatsApp(discountAmount = 0, promoCodeApplied = "") {
 
 function submitCustomImportRequest(formData) {
   const lines = [
-    `Hello Kato Store, I am ${formData.name || "a customer"}. I am looking for ${formData.productName}.`,
+    `Hello ${STORE_NAME}, I am ${formData.name || "a customer"}. I am looking for ${formData.productName}.`,
     `Phone: ${formData.phone || "Not provided"}`,
     `Email: ${formData.email || "Not provided"}`,
   ];
@@ -262,11 +269,11 @@ function injectFloatingWhatsApp() {
   const link = document.createElement("a");
   link.id = "whatsapp-floating-btn";
   link.className = "whatsapp-float";
-  link.href = `https://wa.me/${WHATSAPP_NUMBER}`;
+  link.href = whatsappUrl();
   link.target = "_blank";
   link.rel = "noopener noreferrer";
   link.textContent = "WhatsApp ↗";
-  link.setAttribute("aria-label", "Chat with Kato Store on WhatsApp");
+  link.setAttribute("aria-label", `Chat with ${STORE_NAME} on WhatsApp`);
   document.body.appendChild(link);
 }
 
@@ -301,7 +308,7 @@ function injectAppMobileBottomNav() {
       <span>Request RFQ</span>
     </a>
 
-    <a href="https://wa.me/256705207718" target="_blank" rel="noopener noreferrer" class="bottom-nav-item">
+    <a href="${whatsappUrl()}" target="_blank" rel="noopener noreferrer" class="bottom-nav-item">
       <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24">
         <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.893 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
       </svg>

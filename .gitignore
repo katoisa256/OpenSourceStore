@@ -1,13 +1,14 @@
 node_modules/
+.vercel/
 .env
 .env.*
 !.env.example
 server-data/uploads/
 server-data/products.json.bak
 server-data/products.json.*.tmp
-assets/images/*.jpg
-assets/images/*.jpeg
-assets/images/*.png
+public/assets/images/*.jpg
+public/assets/images/*.jpeg
+public/assets/images/*.png
 update.txt
 _publicize.py
 _finish.py

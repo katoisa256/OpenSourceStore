@@ -73,7 +73,7 @@ function showRequestError(error) {
 
 function formatPrice(price) {
   const amount = Number(price) || 0;
-  return amount > 0 ? `UGX ${Math.round(amount).toLocaleString("en-US")}` : "Price on Request";
+  return amount > 0 ? `${window.STORE_CONFIG.currency} ${Math.round(amount).toLocaleString("en-US")}` : "Price on Request";
 }
 
 function renderProducts() {
@@ -354,6 +354,11 @@ renderImagePreview();
 
 async function initializeDashboard() {
   try {
+    const catalogMode = await apiRequest("/api/catalog-mode", { cache: "no-store" });
+    if (!catalogMode.writable) {
+      document.getElementById("git-panel").hidden = false;
+      return;
+    }
     const session = await apiRequest("/api/auth/session", { cache: "no-store" });
     if (!session.authenticated) {
       showLogin();
