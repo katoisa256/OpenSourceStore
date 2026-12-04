@@ -20,7 +20,7 @@ let PRODUCTS = [];
 // Helper Functions
 async function fetchProductsJSON() {
   try {
-    const response = await fetch("/api/products", { cache: "no-store" });
+    const response = await fetch("/products.json", { cache: "no-store" });
     if (!response.ok) throw new Error(`Catalogue request failed (${response.status}).`);
     const products = await response.json();
     if (!Array.isArray(products)) throw new Error("Catalogue response is invalid.");

@@ -11,7 +11,7 @@ The included listings and prices are illustrative. Confirm availability, specifi
 ## Features
 
 - Responsive home page and catalogue with category navigation, search, price filters, and sorting
-- Light and dark themes with a switch on every page; the choice is saved in the browser and defaults to the device setting
+- Light and dark themes with a switch on every page; first visits use light mode and the visitor's choice is saved in the browser
 - Kato Isa logo assets in the navigation and favicon set for browsers and home screens
 - Product detail pages with image galleries, specifications, and related products
 - Request list saved in each visitor's browser
@@ -23,7 +23,7 @@ The included listings and prices are illustrative. Confirm availability, specifi
 
 ## Stack and structure
 
-The public interface uses HTML, CSS, and vanilla JavaScript. Node.js and Express serve the pages and JSON API; Multer handles image uploads.
+The public interface uses HTML, CSS, and vanilla JavaScript. A VPS runs Node.js and Express for the writable dashboard; Multer handles image uploads. Vercel can serve the public pages and catalogue JSON as static files.
 
 | Path | Purpose |
 | --- | --- |
@@ -33,7 +33,8 @@ The public interface uses HTML, CSS, and vanilla JavaScript. Node.js and Express
 | `public/script.js`, `public/theme.js`, `public/styles.css` | Shared interface, theme selection, and styling |
 | `public/admin.html`, `public/admin.js`, `public/admin.css` | Catalogue dashboard or Git-mode instructions |
 | `server.js` | Server, API, authentication, and uploads |
-| `server-data/products.json` | Starter catalogue |
+| `public/products.json` | Starter and Git-managed catalogue |
+| `server-data/products.json` | VPS dashboard catalogue, created from the starter file on first run |
 | `public/assets/images/generated/` | Generated product and hero images |
 | `public/assets/logo-icon-assets/` | Light and dark logo marks plus favicon and touch icons |
 
@@ -54,7 +55,7 @@ On PowerShell, use `Copy-Item .env.example .env`. Edit `.env` and set:
 - `PORT`: optional, defaults to `3000`
 - `HOST`: optional; development defaults to localhost
 - `TRUST_PROXY`: set to `true` only behind a trusted HTTPS reverse proxy
-- `CATALOG_MODE`: optional `git` value for a local read-only preview; Vercel uses this mode
+- `CATALOG_MODE`: optional `git` value for a local read-only preview
 
 Then run:
 
@@ -66,9 +67,10 @@ Open `http://localhost:3000` and visit `http://localhost:3000/admin.html` for th
 
 ## Catalogue and API
 
-The starter catalogue has 14 generic product entries in `server-data/products.json`. Product objects include a name, brand, category slug, price, description, specifications, status, origin, and one or more image paths. The prices use the currency set in `public/store-config.js`. On a VPS, edit products in the dashboard after signing in; the server writes the JSON file and keeps the previous version in `server-data/products.json.bak`. In Git mode, edit this JSON in your repository and redeploy.
+The starter catalogue has 14 generic product entries in `public/products.json`. Product objects include a name, brand, category slug, price, description, specifications, status, origin, and one or more image paths. The prices use the currency set in `public/store-config.js`. On first VPS startup, the server copies the starter catalogue to `server-data/products.json`. After that, dashboard edits change the private VPS file and keep the previous version in `server-data/products.json.bak`. For Vercel, edit `public/products.json` in Git and redeploy.
 
-- `GET /api/products`: public product list
+- `GET /products.json`: public product list on both VPS and static Vercel deployments
+- `GET /api/products`: public API for Express deployments and the VPS dashboard
 - `GET /api/catalog-mode`: reports whether dashboard editing is available
 - `GET /api/auth/session`: current dashboard session
 - `POST /api/auth/login` and `POST /api/auth/logout`: dashboard authentication
@@ -76,7 +78,7 @@ The starter catalogue has 14 generic product entries in `server-data/products.js
 - `PUT /api/admin/products/:id`: update a product
 - `DELETE /api/admin/products/:id`: delete a product
 
-The writable dashboard is intended for one trusted administrator. Sessions use an HTTP-only signed cookie that expires after eight hours. The file based catalogue is intended for a single server instance. Git mode rejects login, uploads, and product changes; `admin.html` explains how to edit the JSON instead.
+The writable dashboard is intended for one trusted administrator. Sessions use an HTTP-only signed cookie that expires after eight hours. The file based catalogue is intended for a single server instance. On static Vercel, API routes do not exist; `admin.html` explains how to edit the JSON instead.
 
 ## WhatsApp enquiries
 
@@ -90,19 +92,19 @@ The website prepares the message and opens WhatsApp. Product and request-list me
 
 1. Clone this repository or upload its files to the server. Install Node.js 20.6+ and run `npm ci` in the project directory.
 2. Copy `.env.example` to `.env`. Set a private `ADMIN_USERNAME`, a unique `ADMIN_PASSWORD` of at least 12 characters, and a random `SESSION_SECRET` of at least 32 characters. Keep `.env` out of Git.
-3. Keep `server-data/products.json` and `server-data/uploads/` on persistent storage with write access for the Node process. The dashboard saves catalogue changes to the JSON file and uploaded images to the uploads directory. It also accepts direct HTTPS image links.
+3. Keep `server-data/products.json` and `server-data/uploads/` on persistent storage with write access for the Node process. The dashboard saves catalogue changes to the JSON file and uploaded images to the uploads directory. It also accepts direct HTTPS image links. A fresh installation copies `public/products.json` into `server-data/products.json` at first startup.
 4. Run `npm start` under a process manager and put the app behind an HTTPS reverse proxy. Set `TRUST_PROXY=true` only when the proxy is trusted and correctly configured.
-5. Back up both the catalogue JSON and uploaded images. Back up the JSON before pulling a new version of the repository, because dashboard edits change a tracked file on the server.
+5. Back up both the catalogue JSON and uploaded images. If upgrading from a version before the catalogue moved into `public/`, back up any edited `server-data/products.json` before pulling and keep that file on the VPS; it is now ignored by Git so later pulls will not replace dashboard edits.
 
 The file-based dashboard is designed for one trusted administrator and one server instance. Uploaded files, local `.env`, backups, the earlier client brief, and original private photos are excluded by `.gitignore`.
 
 ### Vercel with a Git-managed catalogue
 
-1. Fork or clone the repository. Set your business details in `public/store-config.js`. Edit `server-data/products.json` with your products and prices. Each product needs an `image` and `images` array. Use direct, publicly accessible HTTPS image URLs from a host that permits linking, or commit your own images in `public/assets/images/` and use `/assets/images/filename`. Do not use `/uploads/` paths in Git mode.
-2. Import the Git repository into Vercel as an Express project. Keep the repository root as the project root and use the default build and output settings. Set the project environment variable `CATALOG_MODE=git` for production and preview deployments; no admin credentials are needed in this mode. Vercel also sets `VERCEL=1` when system environment variables are exposed.
-3. Deploy. Check the home page, `/api/products`, one product page, and a WhatsApp enquiry. For later catalogue changes, edit the JSON or image URLs in Git and redeploy. The dashboard shows Git editing instructions and cannot save changes or upload files in this mode.
+1. Fork or clone the repository. Set your business details in `public/store-config.js`. Edit `public/products.json` with your products and prices. Each product needs an `image` and `images` array. Use direct, publicly accessible HTTPS image URLs from a host that permits linking, or commit your own images in `public/assets/images/` and use `/assets/images/filename`. Do not use `/uploads/` paths on Vercel.
+2. Import the Git repository into Vercel. Set **Root Directory** to `public` and **Framework Preset** to **Other**. No build command, server environment variables, admin credentials, or file storage is needed for this static mode.
+3. Deploy. Check the home page, `/products.json`, one product page, and a WhatsApp enquiry. For later catalogue changes, edit the JSON or image URLs in Git and redeploy. The dashboard page shows Git editing instructions and cannot save changes or upload files in this mode.
 
-The server exports its Express app and the site files live under `public/`, as required by [Vercel's Express deployment guide](https://vercel.com/docs/frameworks/backend/express). The committed JSON is bundled for read-only catalogue requests because [Vercel Functions do not provide persistent writable storage](https://vercel.com/docs/functions/runtimes). See [issue #1](https://github.com/katoisa256/OpenSourceEcommerceSystem/issues/1) for deployment follow-up and verification.
+The storefront requests `/products.json` on both hosts. On a VPS, Express returns the current dashboard catalogue; on Vercel, the same URL serves the committed static JSON. This gives Vercel the catalogue experience without a serverless function. [Vercel's build documentation](https://vercel.com/docs/builds/configure-a-build) describes serving a `public` directory with the **Other** preset. See [issue #1](https://github.com/katoisa256/OpenSourceEcommerceSystem/issues/1) for deployment follow-up and verification.
 
 To preview this mode locally, set `CATALOG_MODE=git` in `.env` and run `npm start`. Remove it to return to the writable dashboard. Git mode intentionally ignores the admin credentials and will not write to the catalogue file.
 

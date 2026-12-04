@@ -6,11 +6,12 @@ const multer = require("multer");
 
 const ROOT = __dirname;
 const PUBLIC_ROOT = path.join(ROOT, "public");
+const STARTER_CATALOG_PATH = path.join(PUBLIC_ROOT, "products.json");
 const CATALOG_PATH = path.join(ROOT, "server-data", "products.json");
 const BACKUP_PATH = `${CATALOG_PATH}.bak`;
 const UPLOAD_DIR = path.join(ROOT, "server-data", "uploads");
 const readOnlyCatalog = process.env.CATALOG_MODE === "git" || process.env.VERCEL === "1";
-const gitProducts = readOnlyCatalog ? require("./server-data/products.json") : null;
+const gitProducts = readOnlyCatalog ? require("./public/products.json") : null;
 if (readOnlyCatalog) {
   if (!Array.isArray(gitProducts)) throw new Error("The Git-managed catalogue must contain a JSON array.");
   if (gitProducts.some((product) => [product?.image, ...(Array.isArray(product?.images) ? product.images : [])]
@@ -165,7 +166,7 @@ function requireAuth(req, res, next) {
 
 function requireWritableCatalog(req, res, next) {
   if (readOnlyCatalog) {
-    return res.status(405).json({ error: "This catalogue is managed through Git. Edit server-data/products.json and redeploy." });
+    return res.status(405).json({ error: "This catalogue is managed through Git. Edit public/products.json and redeploy." });
   }
   next();
 }
@@ -347,7 +348,13 @@ function validateProduct(input, uploadedImageCount = 0) {
 
 async function readProducts() {
   if (readOnlyCatalog) return gitProducts;
-  const content = await fs.readFile(CATALOG_PATH, "utf8");
+  let content;
+  try {
+    content = await fs.readFile(CATALOG_PATH, "utf8");
+  } catch (error) {
+    if (error.code !== "ENOENT") throw error;
+    content = await fs.readFile(STARTER_CATALOG_PATH, "utf8");
+  }
   const products = JSON.parse(content);
   if (!Array.isArray(products)) throw new Error("The product catalogue file must contain a JSON array.");
   return products;
@@ -388,6 +395,15 @@ function makeProduct(fields, uploadedFiles, id) {
 
 app.get("/api/products", async (req, res, next) => {
   try {
+    res.json(await readProducts());
+  } catch (error) {
+    next(error);
+  }
+});
+
+app.get("/products.json", async (req, res, next) => {
+  try {
+    res.setHeader("Cache-Control", "no-store");
     res.json(await readProducts());
   } catch (error) {
     next(error);
@@ -566,7 +582,7 @@ async function startServer() {
       await fs.access(CATALOG_PATH);
     } catch (error) {
       if (error.code !== "ENOENT") throw error;
-      await fs.writeFile(CATALOG_PATH, "[]\n", "utf8");
+      await fs.copyFile(STARTER_CATALOG_PATH, CATALOG_PATH);
     }
   }
 

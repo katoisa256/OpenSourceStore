@@ -1,7 +1,6 @@
 /** Shared light and dark appearance for the storefront and admin page. */
 (() => {
   const storageKey = 'kato-store-theme';
-  const preference = window.matchMedia('(prefers-color-scheme: dark)');
 
   function savedTheme() {
     try { return localStorage.getItem(storageKey); } catch { return null; }
@@ -23,7 +22,7 @@
     });
   }
 
-  applyTheme(savedTheme() || (preference.matches ? 'dark' : 'light'));
+  applyTheme(savedTheme() || 'light');
 
   document.addEventListener('DOMContentLoaded', () => {
     applyTheme(document.documentElement.dataset.theme);
@@ -34,9 +33,5 @@
         applyTheme(next);
       });
     });
-  });
-
-  preference.addEventListener('change', event => {
-    if (!savedTheme()) applyTheme(event.matches ? 'dark' : 'light');
   });
 })();

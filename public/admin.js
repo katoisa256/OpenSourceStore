@@ -354,7 +354,13 @@ renderImagePreview();
 
 async function initializeDashboard() {
   try {
-    const catalogMode = await apiRequest("/api/catalog-mode", { cache: "no-store" });
+    let catalogMode;
+    try {
+      catalogMode = await apiRequest("/api/catalog-mode", { cache: "no-store" });
+    } catch (error) {
+      if (error.status !== 404) throw error;
+      catalogMode = { mode: "git", writable: false };
+    }
     if (!catalogMode.writable) {
       document.getElementById("git-panel").hidden = false;
       return;

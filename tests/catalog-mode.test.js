@@ -3,8 +3,9 @@ const fs = require("node:fs/promises");
 const { once } = require("node:events");
 const path = require("node:path");
 const test = require("node:test");
+const express = require("express");
 
-const catalogPath = path.join(__dirname, "..", "server-data", "products.json");
+const catalogPath = path.join(__dirname, "..", "public", "products.json");
 
 function loadApp(mode) {
   const names = ["CATALOG_MODE", "VERCEL", "ADMIN_USERNAME", "ADMIN_PASSWORD", "SESSION_SECRET"];
@@ -47,6 +48,7 @@ test("Git mode serves the catalogue and blocks all dashboard writes", async () =
     assert.deepEqual(mode, { mode: "git", writable: false });
     const products = await fetch(`${base}/api/products`).then((response) => response.json());
     assert.ok(Array.isArray(products) && products.length > 0);
+    assert.deepEqual(await fetch(`${base}/products.json`).then((response) => response.json()), products);
     assert.equal((await fetch(`${base}/`)).status, 200);
     assert.equal((await fetch(`${base}/store-config.js`)).status, 200);
     assert.equal((await fetch(`${base}/assets/images/generated/hero-electronics.png`)).status, 200);
@@ -70,10 +72,25 @@ test("dashboard mode retains static files and protected product editing", async 
     assert.deepEqual(mode, { mode: "dashboard", writable: true });
     assert.equal((await fetch(`${base}/admin.html`)).status, 200);
     assert.equal((await fetch(`${base}/api/products`)).status, 200);
+    assert.equal((await fetch(`${base}/products.json`)).status, 200);
     const response = await fetch(`${base}/api/admin/products`, {
       method: "POST",
       headers: { origin: base },
     });
     assert.equal(response.status, 401);
+  });
+});
+
+test("static public deployment exposes the starter catalogue without an API", async () => {
+  const app = express();
+  app.use(express.static(path.join(__dirname, "..", "public")));
+  await withServer(app, async (base) => {
+    assert.equal((await fetch(`${base}/`)).status, 200);
+    assert.equal((await fetch(`${base}/api/products`)).status, 404);
+    const response = await fetch(`${base}/products.json`);
+    assert.equal(response.status, 200);
+    const products = await response.json();
+    assert.ok(Array.isArray(products) && products.length > 0);
+    assert.ok(products[0].image.startsWith("/assets/images/"));
   });
 });

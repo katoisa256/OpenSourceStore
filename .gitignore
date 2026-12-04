@@ -4,6 +4,7 @@ node_modules/
 .env.*
 !.env.example
 server-data/uploads/
+server-data/products.json
 server-data/products.json.bak
 server-data/products.json.*.tmp
 public/assets/images/*.jpg
