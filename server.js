@@ -570,10 +570,14 @@ async function startServer() {
     }
   }
 
-  app.listen(PORT, HOST, () => {
-    console.log(`Kato Store server listening on http://localhost:${PORT}`);
-    console.log(`Catalogue mode: ${readOnlyCatalog ? "Git-managed" : "dashboard"}`);
+  await new Promise((resolve, reject) => {
+    app.listen(PORT, HOST, (error) => {
+      if (error) return reject(error);
+      resolve();
+    });
   });
+  console.log(`Kato Store server listening on http://localhost:${PORT}`);
+  console.log(`Catalogue mode: ${readOnlyCatalog ? "Git-managed" : "dashboard"}`);
 }
 
 if (require.main === module) {
